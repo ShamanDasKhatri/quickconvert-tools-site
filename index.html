@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickConvert Tools - Free Online Converter and Calculator Tools</title>
+  <meta name="description" content="Free online converter and calculator tools. Convert units, calculate age, count words and more. No signup needed.">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f5f5f5; }
+    header { background: #2563eb; color: white; padding: 20px; text-align: center; }
+    header h1 { font-size: 28px; margin-bottom: 6px; }
+    header p { font-size: 15px; opacity: 0.85; }
+    .search-bar { max-width: 500px; margin: 16px auto 0; display: flex; }
+    .search-bar input { flex: 1; padding: 12px 16px; font-size: 15px; border: none; border-radius: 8px 0 0 8px; outline: none; }
+    .search-bar button { padding: 12px 20px; background: #1d4ed8; color: white; border: none; border-radius: 0 8px 8px 0; font-size: 15px; cursor: pointer; }
+    .categories { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    .category-title { font-size: 18px; font-weight: bold; color: #1e293b; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0; }
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 40px; }
+    .tool-card { background: white; border-radius: 12px; padding: 20px; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.07); border: 1px solid #e2e8f0; transition: transform 0.2s, box-shadow 0.2s; display: block; }
+    .tool-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+    .tool-icon { font-size: 32px; margin-bottom: 12px; }
+    .tool-name { font-size: 17px; font-weight: bold; color: #1e293b; margin-bottom: 6px; }
+    .tool-desc { font-size: 13px; color: #64748b; line-height: 1.5; }
+    .tool-tag { display: inline-block; margin-top: 10px; padding: 3px 10px; background: #eff6ff; color: #2563eb; border-radius: 20px; font-size: 12px; }
+    .stats-bar { background: white; border-top: 1px solid #e2e8f0; padding: 20px; text-align: center; }
+    .stats-bar span { margin: 0 20px; font-size: 14px; color: #64748b; }
+    .stats-bar strong { color: #2563eb; }
+    footer { text-align: center; padding: 30px 20px; color: #94a3b8; font-size: 13px; border-top: 1px solid #e2e8f0; background: white; }
+    @media (max-width: 600px) { header h1 { font-size: 22px; } .tools-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>🔧 QuickConvert Tools</h1>
+  <p>Free online converter and calculator tools — no signup needed</p>
+  <div class="search-bar">
+    <input type="text" id="search" placeholder="Search tools..." oninput="searchTools()">
+    <button>Search</button>
+  </div>
+</header>
+<div class="categories">
+  <div class="category-title">📏 Length & Weight Converters</div>
+  <div class="tools-grid">
+    <a href="/quickconvert-tools/mm-to-inches" class="tool-card">
+      <div class="tool-icon">📐</div>
+      <div class="tool-name">MM to Inches Converter</div>
+      <div class="tool-desc">Convert millimeters to inches instantly. Perfect for engineering and DIY projects.</div>
+      <span class="tool-tag">Length</span>
+    </a>
+    <a href="/quickconvert-tools/cm-to-inches" class="tool-card">
+      <div class="tool-icon">📏</div>
+      <div class="tool-name">CM to Inches Converter</div>
+      <div class="tool-desc">Convert centimeters to inches quickly. Great for height and measurement conversions.</div>
+      <span class="tool-tag">Length</span>
+    </a>
+    <a href="/quickconvert-tools/kg-to-lbs" class="tool-card">
+      <div class="tool-icon">⚖️</div>
+      <div class="tool-name">KG to LBS Converter</div>
+      <div class="tool-desc">Convert kilograms to pounds in one click. Used worldwide for weight conversion.</div>
+      <span class="tool-tag">Weight</span>
+    </a>
+  </div>
+  <div class="category-title">🧮 Calculators</div>
+  <div class="tools-grid">
+    <a href="/quickconvert-tools/age-calculator" class="tool-card">
+      <div class="tool-icon">🎂</div>
+      <div class="tool-name">Age Calculator</div>
+      <div class="tool-desc">Find your exact age in years, months and days. Also shows total days alive!</div>
+      <span class="tool-tag">Calculator</span>
+    </a>
+  </div>
+  <div class="category-title">✍️ Text Tools</div>
+  <div class="tools-grid">
+    <a href="/quickconvert-tools/word-counter" class="tool-card">
+      <div class="tool-icon">📝</div>
+      <div class="tool-name">Word Counter</div>
+      <div class="tool-desc">Count words, characters, sentences and paragraphs instantly. Perfect for writers.</div>
+      <span class="tool-tag">Text</span>
+    </a>
+  </div>
+</div>
+<div class="stats-bar">
+  <span>🔧 <strong>5</strong> Free Tools</span>
+  <span>⚡ <strong>Instant</strong> Results</span>
+  <span>📱 <strong>Works</strong> on all devices</span>
+  <span>🔒 <strong>No</strong> signup needed</span>
+</div>
+<footer>
+  © 2025 QuickConvert Tools — Free online tools for everyone<br>
+  <small>We are adding new tools every week!</small>
+</footer>
+<script>
+  function searchTools() {
+    var input = document.getElementById('search').value.toLowerCase();
+    var cards = document.querySelectorAll('.tool-card');
+    cards.forEach(function(card) {
+      var text = card.innerText.toLowerCase();
+      card.style.display = text.includes(input) ? 'block' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
