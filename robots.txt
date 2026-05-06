@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shamandaskhatri.github.io/quickconvert-tools/sitemap.xml
+Sitemap: https://quickconvert-tools-site.vercel.app/sitemap.xml
