@@ -15,8 +15,12 @@ function showResult(text) {
 
 function convertLength(type) {
   const input = type === 'mm' ? $('#mm') : $('#cm');
+  if (!input || input.value.trim() === '') {
+    showResult('<span class="text-amber-700">Enter a number to convert.</span>');
+    return;
+  }
   const value = Number(input.value);
-  if (!value && value !== 0) {
+  if (!Number.isFinite(value)) {
     showResult('<span class="text-amber-700">Enter a number to convert.</span>');
     return;
   }
@@ -30,8 +34,13 @@ function convertLength(type) {
 }
 
 function convertWeight() {
-  const kg = Number($('#kg').value);
-  if (!kg && kg !== 0) {
+  const input = $('#kg');
+  if (!input || input.value.trim() === '') {
+    showResult('<span class="text-amber-700">Enter a weight to convert.</span>');
+    return;
+  }
+  const kg = Number(input.value);
+  if (!Number.isFinite(kg)) {
     showResult('<span class="text-amber-700">Enter a weight to convert.</span>');
     return;
   }
@@ -109,7 +118,13 @@ function searchTools() {
 }
 
 function quickConvert() {
-  const value = Number($('#quickValue')?.value);
+  const input = $('#quickValue');
+  if (!input || input.value.trim() === '') {
+    const result = $('#quickResult');
+    if (result) result.textContent = 'Enter a number to see the conversion.';
+    return;
+  }
+  const value = Number(input.value);
   const type = $('#quickType')?.value || 'mm';
   const result = $('#quickResult');
   if (!result) return;
@@ -129,6 +144,24 @@ function quickConvert() {
   result.innerHTML = `<strong>${formatNumber(value, 2)} ${conversion.suffix}</strong> = <strong>${formatNumber(conversion.value, 4)} ${conversion.label}</strong>`;
 }
 
+async function copyResult() {
+  const result = $('#result');
+  const text = result?.innerText?.trim();
+  if (!text) return;
+
+  try {
+    await navigator.clipboard.writeText(text);
+    const copyStatus = $('#copyStatus');
+    if (copyStatus) {
+      copyStatus.textContent = 'Copied';
+      window.setTimeout(() => { copyStatus.textContent = 'Copy result'; }, 1400);
+    }
+  } catch {
+    const copyStatus = $('#copyStatus');
+    if (copyStatus) copyStatus.textContent = 'Select result to copy';
+  }
+}
+
 function clearText() {
   const text = $('#text');
   if (!text) return;
@@ -143,3 +176,4 @@ window.countWords = countWords;
 window.searchTools = searchTools;
 window.clearText = clearText;
 window.quickConvert = quickConvert;
+window.copyResult = copyResult;

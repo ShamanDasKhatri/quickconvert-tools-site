@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://quickconvert-tools-site.vercel.app/</loc></url>
+  <url><loc>https://quickconvert-tools-site.vercel.app/length-converters/</loc></url>
+  <url><loc>https://quickconvert-tools-site.vercel.app/weight-converters/</loc></url>
+  <url><loc>https://quickconvert-tools-site.vercel.app/calculators/</loc></url>
+  <url><loc>https://quickconvert-tools-site.vercel.app/text-tools/</loc></url>
   <url><loc>https://quickconvert-tools-site.vercel.app/mm-to-inches/</loc></url>
   <url><loc>https://quickconvert-tools-site.vercel.app/cm-to-inches/</loc></url>
   <url><loc>https://quickconvert-tools-site.vercel.app/kg-to-lbs/</loc></url>
