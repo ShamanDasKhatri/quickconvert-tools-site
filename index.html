@@ -33,11 +33,26 @@
   <header class="border-b border-slate-200 bg-white/95 backdrop-blur">
     <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
       <a class="text-xl font-black tracking-tight text-brand" href="/">QuickConvert</a>
-      <div class="hidden gap-6 text-sm font-semibold text-slate-600 sm:flex">
-        <a class="hover:text-brand" href="/mm-to-inches/">Length</a>
-        <a class="hover:text-brand" href="/kg-to-lbs/">Weight</a>
-        <a class="hover:text-brand" href="/age-calculator/">Calculators</a>
-        <a class="hover:text-brand" href="/word-counter/">Text Tools</a>
+      <div class="flex items-center gap-4 text-sm font-semibold text-slate-600">
+        <details class="group relative">
+          <summary class="flex cursor-pointer list-none items-center gap-2 rounded-lg px-3 py-2 hover:bg-slate-50 hover:text-brand">
+            All Tools
+            <span class="text-xs transition group-open:rotate-180">v</span>
+          </summary>
+          <div class="absolute right-0 z-20 mt-2 w-72 overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
+            <a class="block rounded-xl px-4 py-3 hover:bg-teal-50 hover:text-brand" href="/mm-to-inches/"><span class="block font-black">MM to Inches</span><span class="text-xs text-slate-500">Length converter</span></a>
+            <a class="block rounded-xl px-4 py-3 hover:bg-teal-50 hover:text-brand" href="/cm-to-inches/"><span class="block font-black">CM to Inches</span><span class="text-xs text-slate-500">Length converter</span></a>
+            <a class="block rounded-xl px-4 py-3 hover:bg-teal-50 hover:text-brand" href="/kg-to-lbs/"><span class="block font-black">KG to LBS</span><span class="text-xs text-slate-500">Weight converter</span></a>
+            <a class="block rounded-xl px-4 py-3 hover:bg-teal-50 hover:text-brand" href="/age-calculator/"><span class="block font-black">Age Calculator</span><span class="text-xs text-slate-500">Date calculator</span></a>
+            <a class="block rounded-xl px-4 py-3 hover:bg-teal-50 hover:text-brand" href="/word-counter/"><span class="block font-black">Word Counter</span><span class="text-xs text-slate-500">Text analysis</span></a>
+          </div>
+        </details>
+        <div class="hidden gap-6 sm:flex">
+          <a class="hover:text-brand" href="/mm-to-inches/">Length</a>
+          <a class="hover:text-brand" href="/kg-to-lbs/">Weight</a>
+          <a class="hover:text-brand" href="/age-calculator/">Calculators</a>
+          <a class="hover:text-brand" href="/word-counter/">Text Tools</a>
+        </div>
       </div>
     </nav>
   </header>
@@ -49,9 +64,18 @@
           <p class="text-sm font-bold uppercase tracking-wide text-brand">Fast free web tools</p>
           <h1 class="mt-3 max-w-3xl text-4xl font-black tracking-tight sm:text-6xl">Convert, calculate, and count in seconds.</h1>
           <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-600">QuickConvert Tools gives you clean, mobile-friendly converters and calculators with instant results, practical formulas, and no account walls.</p>
-          <div class="mt-8 max-w-xl rounded-2xl border border-slate-200 bg-slate-50 p-2 shadow-sm">
-            <label class="sr-only" for="search">Search tools</label>
-            <input id="search" oninput="searchTools()" class="w-full rounded-xl border border-transparent bg-white px-4 py-4 text-base outline-none focus:border-brand focus:ring-4 focus:ring-teal-100" placeholder="Search tools, for example kg or word counter">
+          <div class="mt-8 max-w-xl rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+            <div class="grid gap-3 sm:grid-cols-[1fr_auto]">
+              <label class="sr-only" for="quickValue">Quick conversion value</label>
+              <input id="quickValue" oninput="quickConvert()" class="w-full rounded-xl border border-slate-200 px-4 py-4 text-base outline-none focus:border-brand focus:ring-4 focus:ring-teal-100" type="number" inputmode="decimal" placeholder="Enter a value, e.g. 25.4">
+              <label class="sr-only" for="quickType">Conversion type</label>
+              <select id="quickType" onchange="quickConvert()" class="rounded-xl border border-slate-200 bg-white px-4 py-4 text-base font-bold outline-none focus:border-brand focus:ring-4 focus:ring-teal-100">
+                <option value="mm">MM to inches</option>
+                <option value="cm">CM to inches</option>
+                <option value="kg">KG to LBS</option>
+              </select>
+            </div>
+            <div id="quickResult" class="mt-3 rounded-xl bg-teal-50 px-4 py-3 text-sm font-bold text-teal-950">Enter a number to see the conversion.</div>
           </div>
         </div>
         <div class="rounded-3xl bg-gradient-to-br from-teal-50 via-white to-amber-50 p-5 shadow-xl shadow-slate-200/70">
@@ -72,12 +96,15 @@
     </section>
 
     <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div class="mb-6">
         <div>
           <h2 class="text-3xl font-black tracking-tight">Popular Tools</h2>
           <p class="mt-2 text-slate-600">Simple utilities with polished UX and direct answers.</p>
         </div>
-        <a class="text-sm font-bold text-brand hover:text-teal-900" href="/sitemap.xml">View sitemap</a>
+        <div class="mt-5 max-w-xl rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
+          <label class="sr-only" for="search">Search tools</label>
+          <input id="search" oninput="searchTools()" class="w-full rounded-xl border border-transparent bg-white px-4 py-3 text-base outline-none focus:border-brand focus:ring-4 focus:ring-teal-100" placeholder="Search tools, for example kg or word counter">
+        </div>
       </div>
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <a href="/mm-to-inches/" class="tool-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-brand hover:shadow-xl">
@@ -106,6 +133,7 @@
           <p class="mt-2 text-sm leading-6 text-slate-600">Count words, characters, sentences, paragraphs, and reading time.</p>
         </a>
       </div>
+      <div id="emptySearch" class="mt-6 hidden rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm font-bold text-amber-900">No matching tool found. Try searching for length, weight, age, or word.</div>
     </section>
 
     <section class="bg-white py-12">
@@ -130,6 +158,6 @@
       </div>
     </div>
   </footer>
-  <script src="/assets/app.js" defer></script>
+  <script src="assets/app.js" defer></script>
 </body>
 </html>

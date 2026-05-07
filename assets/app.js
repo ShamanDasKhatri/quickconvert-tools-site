@@ -96,9 +96,37 @@ function countWords() {
 
 function searchTools() {
   const query = ($('#search')?.value || '').toLowerCase();
+  let visibleCount = 0;
+
   $$('.tool-card').forEach((card) => {
-    card.classList.toggle('hidden', !card.textContent.toLowerCase().includes(query));
+    const isVisible = card.textContent.toLowerCase().includes(query);
+    card.classList.toggle('hidden', !isVisible);
+    if (isVisible) visibleCount += 1;
   });
+
+  const empty = $('#emptySearch');
+  if (empty) empty.classList.toggle('hidden', visibleCount !== 0);
+}
+
+function quickConvert() {
+  const value = Number($('#quickValue')?.value);
+  const type = $('#quickType')?.value || 'mm';
+  const result = $('#quickResult');
+  if (!result) return;
+
+  if (!Number.isFinite(value)) {
+    result.textContent = 'Enter a number to see the conversion.';
+    return;
+  }
+
+  const converters = {
+    mm: { label: 'inches', value: value / 25.4, suffix: 'mm' },
+    cm: { label: 'inches', value: value / 2.54, suffix: 'cm' },
+    kg: { label: 'lbs', value: value * 2.2046226218, suffix: 'kg' }
+  };
+
+  const conversion = converters[type];
+  result.innerHTML = `<strong>${formatNumber(value, 2)} ${conversion.suffix}</strong> = <strong>${formatNumber(conversion.value, 4)} ${conversion.label}</strong>`;
 }
 
 function clearText() {
@@ -114,3 +142,4 @@ window.calculateAge = calculateAge;
 window.countWords = countWords;
 window.searchTools = searchTools;
 window.clearText = clearText;
+window.quickConvert = quickConvert;
