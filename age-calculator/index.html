@@ -1,110 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Age Calculator - Find Your Exact Age Online Free</title>
-  <meta name="description" content="Calculate your exact age in years, months and days instantly. Free online age calculator. No signup needed.">
-  <style>
-    body { font-family: Arial, sans-serif; background: #f5f5f5; margin: 0; padding: 0; }
-    header { background: #2563eb; color: white; padding: 15px 20px; font-size: 22px; font-weight: bold; }
-    header a { color: white; text-decoration: none; }
-    header span { font-size: 14px; font-weight: normal; margin-left: 10px; opacity: 0.8; }
-    .container { max-width: 600px; margin: 40px auto; background: white; border-radius: 12px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-    h1 { color: #1e293b; font-size: 24px; margin-bottom: 8px; }
-    p { color: #64748b; margin-bottom: 24px; }
-    label { display: block; color: #1e293b; font-size: 15px; font-weight: bold; margin-bottom: 8px; }
-    input { width: 100%; padding: 14px; font-size: 18px; border: 2px solid #e2e8f0; border-radius: 8px; margin-bottom: 16px; box-sizing: border-box; }
-    input:focus { outline: none; border-color: #2563eb; }
-    button { width: 100%; padding: 14px; background: #2563eb; color: white; font-size: 18px; border: none; border-radius: 8px; cursor: pointer; }
-    button:hover { background: #1d4ed8; }
-    .result { margin-top: 20px; padding: 20px; background: #f0fdf4; border: 2px solid #bbf7d0; border-radius: 8px; display: none; }
-    .result-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #d1fae5; }
-    .result-row:last-child { border-bottom: none; }
-    .result-label { font-size: 15px; color: #64748b; }
-    .result-value { font-size: 22px; font-weight: bold; color: #15803d; }
-    .related { margin-top: 30px; border-top: 1px solid #e2e8f0; padding-top: 20px; }
-    .related h3 { color: #1e293b; font-size: 16px; margin-bottom: 12px; }
-    .related a { display: inline-block; margin: 4px; padding: 8px 14px; background: #eff6ff; color: #2563eb; border-radius: 6px; text-decoration: none; font-size: 14px; }
-    .faq { margin-top: 30px; }
-    .faq h3 { color: #1e293b; font-size: 18px; margin-bottom: 16px; }
-    .faq-item { margin-bottom: 16px; }
-    .faq-item b { color: #1e293b; display: block; margin-bottom: 4px; }
-    .faq-item p { margin: 0; color: #64748b; font-size: 14px; }
-    footer { text-align: center; padding: 20px; color: #94a3b8; font-size: 13px; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Age Calculator - Calculate Exact Age Online</title>
+  <meta name="description" content="Calculate exact age in years, months, days, and total days alive with a free online age calculator. Fast, private, and mobile friendly.">
+  <link rel="canonical" href="https://quickconvert-tools-site.vercel.app/age-calculator/">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{brand:'#0f766e',paper:'#f8fafc'}}}}</script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the age calculator work?","acceptedAnswer":{"@type":"Answer","text":"It compares the selected date of birth with the current date and returns the exact difference in years, months, and days."}},{"@type":"Question","name":"Can I calculate someone else's age?","acceptedAnswer":{"@type":"Answer","text":"Yes. Enter any date of birth to calculate age from that date."}},{"@type":"Question","name":"Does the age calculator account for leap years?","acceptedAnswer":{"@type":"Answer","text":"Yes. The calculator uses calendar dates and total day differences, so leap years are included."}}]}
+  </script>
 </head>
-<body>
-<header>
-  <a href="../">🔧 QuickConvert Tools</a>
-  <span>Free online converters</span>
-</header>
-<div class="container">
-  <h1>Age Calculator</h1>
-  <p>Enter your date of birth below and find out your exact age in years, months and days instantly!</p>
-  <label>Your Date of Birth:</label>
-  <input type="date" id="dob">
-  <button onclick="calculate()">Calculate My Age ➜</button>
-  <div class="result" id="result">
-    <div class="result-row">
-      <span class="result-label">Years</span>
-      <span class="result-value" id="years">0</span>
-    </div>
-    <div class="result-row">
-      <span class="result-label">Months</span>
-      <span class="result-value" id="months">0</span>
-    </div>
-    <div class="result-row">
-      <span class="result-label">Days</span>
-      <span class="result-value" id="days">0</span>
-    </div>
-    <div class="result-row">
-      <span class="result-label">Total days alive</span>
-      <span class="result-value" id="totaldays">0</span>
-    </div>
-  </div>
-  <div class="related">
-    <h3>🔗 Also try these tools:</h3>
-    <a href="../mm-to-inches/">MM to Inches</a>
-    <a href="../cm-to-inches/">CM to Inches</a>
-    <a href="../kg-to-lbs/">KG to LBS</a>
-    <a href="../word-counter/">Word Counter</a>
-  </div>
-  <div class="faq">
-    <h3>Common Questions</h3>
-    <div class="faq-item">
-      <b>How does the age calculator work?</b>
-      <p>It takes your date of birth and calculates the exact difference between that date and today in years, months and days.</p>
-    </div>
-    <div class="faq-item">
-      <b>Is this age calculator accurate?</b>
-      <p>Yes. It accounts for leap years and different month lengths to give you the most accurate result.</p>
-    </div>
-    <div class="faq-item">
-      <b>Can I calculate someone else's age?</b>
-      <p>Yes! Just enter any date of birth and it will calculate the age for that person.</p>
-    </div>
-  </div>
-</div>
-<footer>© 2025 QuickConvert Tools — Free online tools for everyone</footer>
-<script>
-  function calculate() {
-    var dob = document.getElementById('dob').value;
-    if (!dob) { alert('Please enter your date of birth first!'); return; }
-    var birthDate = new Date(dob);
-    var today = new Date();
-    var years = today.getFullYear() - birthDate.getFullYear();
-    var months = today.getMonth() - birthDate.getMonth();
-    var days = today.getDate() - birthDate.getDate();
-    if (days < 0) { months--; days += new Date(today.getFullYear(), today.getMonth(), 0).getDate(); }
-    if (months < 0) { years--; months += 12; }
-    var totalDays = Math.floor((today - birthDate) / (1000 * 60 * 60 * 24));
-    document.getElementById('years').innerText = years;
-    document.getElementById('months').innerText = months;
-    document.getElementById('days').innerText = days;
-    document.getElementById('totaldays').innerText = totalDays.toLocaleString();
-    document.getElementById('result').style.display = 'block';
-  }
-</script>
+<body class="bg-paper text-slate-950 antialiased">
+  <header class="border-b border-slate-200 bg-white"><nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4"><a class="text-xl font-black text-brand" href="/">QuickConvert</a><a class="text-sm font-bold text-slate-600 hover:text-brand" href="/">All tools</a></nav></header>
+  <main>
+    <section class="mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[0.95fr_1.05fr] lg:py-14">
+      <div><p class="text-sm font-black uppercase tracking-wide text-brand">Date calculator</p><h1 class="mt-3 text-4xl font-black tracking-tight sm:text-5xl">Age Calculator</h1><p class="mt-4 text-lg leading-8 text-slate-600">Calculate your exact age from any date of birth. The tool shows years, months, days, and total days alive.</p></div>
+      <section class="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-200/70 sm:p-8"><h2 class="text-2xl font-black">Calculate exact age</h2><label class="mt-5 block text-sm font-bold text-slate-700" for="dob">Date of birth</label><input id="dob" onchange="calculateAge()" class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-4 text-lg outline-none focus:border-brand focus:ring-4 focus:ring-teal-100" type="date"><button onclick="calculateAge()" class="mt-4 w-full rounded-xl bg-brand px-5 py-4 font-black text-white hover:bg-teal-800">Calculate age</button><div id="result" class="mt-5 hidden rounded-2xl border border-teal-200 bg-teal-50 p-5 text-lg text-teal-950"></div></section>
+    </section>
+    <section class="bg-white py-10"><div class="mx-auto max-w-5xl px-4"><h2 class="text-3xl font-black">How to Use the Age Calculator</h2><p class="mt-4 leading-7 text-slate-700">Choose a date of birth, then press calculate. The calculator compares that date with today and returns the elapsed calendar time. It is useful for birthdays, school forms, eligibility checks, and quick date math.</p><div class="mt-6 grid gap-4 sm:grid-cols-3"><div class="rounded-2xl bg-slate-50 p-5"><strong>1. Pick a date</strong><p class="mt-2 text-sm text-slate-600">Use the date field to select the birth date.</p></div><div class="rounded-2xl bg-slate-50 p-5"><strong>2. Calculate</strong><p class="mt-2 text-sm text-slate-600">Run the age calculation instantly.</p></div><div class="rounded-2xl bg-slate-50 p-5"><strong>3. Review result</strong><p class="mt-2 text-sm text-slate-600">See years, months, days, and total days.</p></div></div></div></section>
+    <section class="mx-auto max-w-5xl px-4 py-10"><h2 class="text-3xl font-black">Related Tools</h2><div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"><a class="rounded-2xl border border-slate-200 bg-white p-5 font-bold hover:border-brand hover:text-brand" href="/mm-to-inches/">MM to Inches</a><a class="rounded-2xl border border-slate-200 bg-white p-5 font-bold hover:border-brand hover:text-brand" href="/cm-to-inches/">CM to Inches</a><a class="rounded-2xl border border-slate-200 bg-white p-5 font-bold hover:border-brand hover:text-brand" href="/kg-to-lbs/">KG to LBS</a><a class="rounded-2xl border border-slate-200 bg-white p-5 font-bold hover:border-brand hover:text-brand" href="/word-counter/">Word Counter</a></div></section>
+    <section class="bg-white py-10"><div class="mx-auto max-w-5xl px-4"><h2 class="text-3xl font-black">FAQs</h2><div class="mt-5 divide-y divide-slate-200 rounded-2xl border border-slate-200"><details class="p-5" open><summary class="cursor-pointer font-bold">How does the age calculator work?</summary><p class="mt-2 text-slate-600">It compares your date of birth with today's date and returns the difference in years, months, and days.</p></details><details class="p-5"><summary class="cursor-pointer font-bold">Can I calculate any person's age?</summary><p class="mt-2 text-slate-600">Yes. Enter any valid date of birth.</p></details><details class="p-5"><summary class="cursor-pointer font-bold">Is my date stored?</summary><p class="mt-2 text-slate-600">No. This static page calculates in your browser and does not store your input.</p></details></div></div></section>
+  </main>
+  <footer class="bg-slate-950 px-4 py-8 text-center text-sm text-slate-300">Copyright 2026 QuickConvert Tools</footer>
+  <script src="/assets/app.js" defer></script>
 </body>
 </html>

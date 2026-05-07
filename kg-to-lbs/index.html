@@ -1,90 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KG to LBS Converter - Free Online Tool</title>
-  <meta name="description" content="Convert kilograms to pounds instantly. Free online KG to LBS converter. No signup needed.">
-  <style>
-    body { font-family: Arial, sans-serif; background: #f5f5f5; margin: 0; padding: 0; }
-    header { background: #2563eb; color: white; padding: 15px 20px; font-size: 22px; font-weight: bold; }
-    header a { color: white; text-decoration: none; }
-    header span { font-size: 14px; font-weight: normal; margin-left: 10px; opacity: 0.8; }
-    .container { max-width: 600px; margin: 40px auto; background: white; border-radius: 12px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-    h1 { color: #1e293b; font-size: 24px; margin-bottom: 8px; }
-    p { color: #64748b; margin-bottom: 24px; }
-    input { width: 100%; padding: 14px; font-size: 18px; border: 2px solid #e2e8f0; border-radius: 8px; margin-bottom: 12px; box-sizing: border-box; }
-    input:focus { outline: none; border-color: #2563eb; }
-    button { width: 100%; padding: 14px; background: #2563eb; color: white; font-size: 18px; border: none; border-radius: 8px; cursor: pointer; }
-    button:hover { background: #1d4ed8; }
-    .result { margin-top: 20px; padding: 16px; background: #f0fdf4; border: 2px solid #bbf7d0; border-radius: 8px; font-size: 22px; color: #15803d; text-align: center; display: none; }
-    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-    table th { background: #eff6ff; color: #2563eb; padding: 10px; text-align: left; font-size: 14px; }
-    table td { padding: 10px; border-bottom: 1px solid #e2e8f0; font-size: 14px; color: #64748b; }
-    .related { margin-top: 30px; border-top: 1px solid #e2e8f0; padding-top: 20px; }
-    .related h3 { color: #1e293b; font-size: 16px; margin-bottom: 12px; }
-    .related a { display: inline-block; margin: 4px; padding: 8px 14px; background: #eff6ff; color: #2563eb; border-radius: 6px; text-decoration: none; font-size: 14px; }
-    .faq { margin-top: 30px; }
-    .faq h3 { color: #1e293b; font-size: 18px; margin-bottom: 16px; }
-    .faq-item { margin-bottom: 16px; }
-    .faq-item b { color: #1e293b; display: block; margin-bottom: 4px; }
-    .faq-item p { margin: 0; color: #64748b; font-size: 14px; }
-    footer { text-align: center; padding: 20px; color: #94a3b8; font-size: 13px; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KG to LBS Converter - Convert Kilograms to Pounds</title>
+  <meta name="description" content="Convert kilograms to pounds instantly with a free KG to LBS converter. Includes formula, common weight table, related tools, and FAQs.">
+  <link rel="canonical" href="https://quickconvert-tools-site.vercel.app/kg-to-lbs/">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{brand:'#0f766e',paper:'#f8fafc'}}}}</script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many pounds is 1 kg?","acceptedAnswer":{"@type":"Answer","text":"1 kilogram equals 2.2046226218 pounds."}},{"@type":"Question","name":"How do you convert kg to lbs?","acceptedAnswer":{"@type":"Answer","text":"Multiply kilograms by 2.2046226218 to convert to pounds."}},{"@type":"Question","name":"How much is 70 kg in pounds?","acceptedAnswer":{"@type":"Answer","text":"70 kilograms is about 154.324 pounds."}}]}
+  </script>
 </head>
-<body>
-<header>
-  <a href="../">🔧 QuickConvert Tools</a>
-  <span>Free online converters</span>
-</header>
-<div class="container">
-  <h1>KG to LBS Converter</h1>
-  <p>Type a number in kilograms below and get the answer in pounds instantly — no signup needed.</p>
-  <input type="number" id="kg" placeholder="Enter kilograms (e.g. 70)">
-  <button onclick="convert()">Convert to LBS ➜</button>
-  <div class="result" id="result"></div>
-  <table>
-    <tr><th>Kilograms (KG)</th><th>Pounds (LBS)</th></tr>
-    <tr><td>1 kg</td><td>2.205 lbs</td></tr>
-    <tr><td>5 kg</td><td>11.023 lbs</td></tr>
-    <tr><td>10 kg</td><td>22.046 lbs</td></tr>
-    <tr><td>50 kg</td><td>110.231 lbs</td></tr>
-    <tr><td>70 kg</td><td>154.324 lbs</td></tr>
-    <tr><td>100 kg</td><td>220.462 lbs</td></tr>
-  </table>
-  <div class="related">
-    <h3>🔗 Also try these tools:</h3>
-    <a href="../mm-to-inches/">MM to Inches</a>
-    <a href="../cm-to-inches/">CM to Inches</a>
-    <a href="../age-calculator/">Age Calculator</a>
-    <a href="../word-counter/">Word Counter</a>
-  </div>
-  <div class="faq">
-    <h3>Common Questions</h3>
-    <div class="faq-item">
-      <b>How many pounds is 1 kg?</b>
-      <p>1 kilogram equals 2.2046 pounds.</p>
-    </div>
-    <div class="faq-item">
-      <b>How many kg is 1 pound?</b>
-      <p>1 pound equals 0.4536 kilograms.</p>
-    </div>
-    <div class="faq-item">
-      <b>How much is 70 kg in pounds?</b>
-      <p>70 kilograms equals 154.32 pounds.</p>
-    </div>
-  </div>
-</div>
-<footer>© 2025 QuickConvert Tools — Free online tools for everyone</footer>
-<script>
-  function convert() {
-    var kg = document.getElementById('kg').value;
-    if (!kg) { alert('Please enter a number first!'); return; }
-    var lbs = (kg * 2.2046).toFixed(3);
-    var result = document.getElementById('result');
-    result.style.display = 'block';
-    result.innerHTML = '✅ ' + kg + ' kg = <b>' + lbs + ' pounds</b>';
-  }
-</script>
+<body class="bg-paper text-slate-950 antialiased">
+  <header class="border-b border-slate-200 bg-white"><nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4"><a class="text-xl font-black text-brand" href="/">QuickConvert</a><a class="text-sm font-bold text-slate-600 hover:text-brand" href="/">All tools</a></nav></header>
+  <main>
+    <section class="mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[0.95fr_1.05fr] lg:py-14">
+      <div><p class="text-sm font-black uppercase tracking-wide text-brand">Weight converter</p><h1 class="mt-3 text-4xl font-black tracking-tight sm:text-5xl">KG to LBS Converter</h1><p class="mt-4 text-lg leading-8 text-slate-600">Convert kilograms to pounds for fitness tracking, shipping labels, travel luggage, recipes, and international measurements.</p></div>
+      <section class="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-200/70 sm:p-8"><h2 class="text-2xl font-black">Convert kg to lbs</h2><label class="mt-5 block text-sm font-bold text-slate-700" for="kg">Kilograms</label><input id="kg" oninput="convertWeight()" class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-4 text-lg outline-none focus:border-brand focus:ring-4 focus:ring-teal-100" type="number" inputmode="decimal" placeholder="Enter kilograms, e.g. 70"><button onclick="convertWeight()" class="mt-4 w-full rounded-xl bg-brand px-5 py-4 font-black text-white hover:bg-teal-800">Convert to pounds</button><div id="result" class="mt-5 hidden rounded-2xl border border-teal-200 bg-teal-50 p-5 text-lg text-teal-950"></div></section>
+    </section>
+    <section class="bg-white py-10"><div class="mx-auto max-w-5xl px-4"><h2 class="text-3xl font-black">KG to LBS Formula</h2><p class="mt-4 leading-7 text-slate-700">To convert kilograms to pounds, multiply kilograms by 2.2046226218. Formula: pounds = kg x 2.2046226218.</p><div class="mt-6 overflow-hidden rounded-2xl border border-slate-200"><table class="w-full text-left text-sm"><thead class="bg-slate-50"><tr><th class="p-4">Kilograms</th><th class="p-4">Pounds</th></tr></thead><tbody class="divide-y divide-slate-200"><tr><td class="p-4">1 kg</td><td class="p-4">2.205 lbs</td></tr><tr><td class="p-4">10 kg</td><td class="p-4">22.046 lbs</td></tr><tr><td class="p-4">70 kg</td><td class="p-4">154.324 lbs</td></tr><tr><td class="p-4">100 kg</td><td class="p-4">220.462 lbs</td></tr></tbody></table></div></div></section>
+    <section class="mx-auto max-w-5xl px-4 py-10"><h2 class="text-3xl font-black">Related Tools</h2><div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"><a class="rounded-2xl border border-slate-200 bg-white p-5 font-bold hover:border-brand hover:text-brand" href="/mm-to-inches/">MM to Inches</a><a class="rounded-2xl border border-slate-200 bg-white p-5 font-bold hover:border-brand hover:text-brand" href="/cm-to-inches/">CM to Inches</a><a class="rounded-2xl border border-slate-200 bg-white p-5 font-bold hover:border-brand hover:text-brand" href="/age-calculator/">Age Calculator</a><a class="rounded-2xl border border-slate-200 bg-white p-5 font-bold hover:border-brand hover:text-brand" href="/word-counter/">Word Counter</a></div></section>
+    <section class="bg-white py-10"><div class="mx-auto max-w-5xl px-4"><h2 class="text-3xl font-black">FAQs</h2><div class="mt-5 divide-y divide-slate-200 rounded-2xl border border-slate-200"><details class="p-5" open><summary class="cursor-pointer font-bold">How many pounds is 1 kg?</summary><p class="mt-2 text-slate-600">1 kilogram equals 2.2046226218 pounds.</p></details><details class="p-5"><summary class="cursor-pointer font-bold">How many kg is 1 pound?</summary><p class="mt-2 text-slate-600">1 pound equals about 0.453592 kilograms.</p></details><details class="p-5"><summary class="cursor-pointer font-bold">Is kg or lbs metric?</summary><p class="mt-2 text-slate-600">Kilograms are metric. Pounds are commonly used in the US customary and imperial systems.</p></details></div></div></section>
+  </main>
+  <footer class="bg-slate-950 px-4 py-8 text-center text-sm text-slate-300">Copyright 2026 QuickConvert Tools</footer>
+  <script src="/assets/app.js" defer></script>
 </body>
 </html>
