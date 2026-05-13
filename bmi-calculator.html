@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free BMI Calculator - Calculate your Body Mass Index instantly. Find out if your weight is healthy for your height. No signup needed.">
+    <meta name="keywords" content="BMI calculator, body mass index, weight calculator, health">
+    <meta name="author" content="QuickConvert Tools">
+    <title>BMI Calculator - Calculate Body Mass Index Free</title>
+    
+    <!-- Open Graph Tags for Social Media -->
+    <meta property="og:title" content="BMI Calculator - Calculate Body Mass Index Free">
+    <meta property="og:description" content="Free BMI Calculator - Calculate your Body Mass Index instantly. Find out if your weight is healthy.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quickconvert-tools-site.vercel.app/bmi-calculator.html">
+    
+    <!-- Structured Data for Google (Schema Markup) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "BMI Calculator",
+      "description": "Free BMI Calculator - Calculate your Body Mass Index instantly",
+      "url": "https://quickconvert-tools-site.vercel.app/bmi-calculator.html",
+      "applicationCategory": "HealthApplication"
+    }
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .breadcrumb {
+            padding: 15px 20px;
+            background: #f5f5f5;
+            font-size: 0.9em;
+            color: #666;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .content {
+            padding: 40px 20px;
+        }
+        
+        .calculator-section {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1em;
+            font-family: inherit;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .btn-calculate {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-calculate:active {
+            transform: translateY(0);
+        }
+        
+        .result-section {
+            margin-top: 30px;
+            padding: 25px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+            display: none;
+        }
+        
+        .result-section.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .bmi-value {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .bmi-category {
+            text-align: center;
+            font-size: 1.3em;
+            margin: 15px 0;
+            padding: 10px;
+            border-radius: 6px;
+        }
+        
+        .bmi-category.underweight {
+            background: #cfe9ff;
+            color: #0066cc;
+        }
+        
+        .bmi-category.normal {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .bmi-category.overweight {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .bmi-category.obese {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        h2 {
+            color: #333;
+            margin: 30px 0 15px 0;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .info-box {
+            background: #f0f4ff;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 6px;
+        }
+        
+        .faq-item strong {
+            display: block;
+            color: #667eea;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        
+        .related-tools {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .tool-card {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            text-align: center;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .tool-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        footer {
+            background: #f5f5f5;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 1px solid #ddd;
+        }
+        
+        .home-link {
+            display: inline-block;
+            margin: 20px 0;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .home-link:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .bmi-value {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>❤️ BMI Calculator</h1>
+            <p>Calculate your Body Mass Index instantly — find out if your weight is healthy for your height</p>
+        </header>
+        
+        <div class="breadcrumb">
+            <a href="index.html">← Home</a> / BMI Calculator
+        </div>
+        
+        <div class="content">
+            <!-- Calculator Section -->
+            <div class="calculator-section">
+                <h2>Your Weight & Height</h2>
+                
+                <div class="form-group">
+                    <label for="weight">Weight (kg)</label>
+                    <input type="number" id="weight" placeholder="Enter your weight in kilograms" min="0" step="0.1">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="height-m">Height (meters)</label>
+                        <input type="number" id="height-m" placeholder="Example: 1.75" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="height-cm">Or Height (cm)</label>
+                        <input type="number" id="height-cm" placeholder="Example: 175" min="0" step="1">
+                    </div>
+                </div>
+                
+                <button class="btn-calculate" onclick="calculateBMI()">Calculate BMI ➜</button>
+            </div>
+            
+            <!-- Result Section -->
+            <div class="result-section" id="result">
+                <h2>Your BMI</h2>
+                <div class="bmi-value" id="bmi-value">0</div>
+                <div class="bmi-category" id="bmi-category">Enter your details to calculate</div>
+            </div>
+            
+            <!-- Information Section -->
+            <h2>What is BMI and How is it Calculated?</h2>
+            
+            <div class="info-box">
+                <p><strong>BMI stands for Body Mass Index.</strong> It is a number calculated from your weight and height that gives a general indication of whether your weight falls within a healthy range for your height.</p>
+                
+                <p><strong style="color: #667eea;">Formula: BMI = Weight (kg) ÷ Height (m)²</strong></p>
+                
+                <p>For example, if you weigh 70 kg and are 1.75 m tall: <strong>BMI = 70 ÷ (1.75 × 1.75) = 70 ÷ 3.0625 = 22.9</strong>. This falls in the normal weight range.</p>
+            </div>
+            
+            <!-- BMI Categories Table -->
+            <h2>📊 BMI Categories</h2>
+            <table>
+                <tr>
+                    <th>BMI Range</th>
+                    <th>Category</th>
+                    <th>Health Risk</th>
+                </tr>
+                <tr>
+                    <td>Below 18.5</td>
+                    <td>Underweight</td>
+                    <td>Increased risk</td>
+                </tr>
+                <tr>
+                    <td>18.5 – 24.9</td>
+                    <td>Normal weight</td>
+                    <td>Low risk</td>
+                </tr>
+                <tr>
+                    <td>25.0 – 29.9</td>
+                    <td>Overweight</td>
+                    <td>Moderate risk</td>
+                </tr>
+                <tr>
+                    <td>30.0 – 34.9</td>
+                    <td>Obese Class I</td>
+                    <td>High risk</td>
+                </tr>
+                <tr>
+                    <td>35.0 – 39.9</td>
+                    <td>Obese Class II</td>
+                    <td>Very high risk</td>
+                </tr>
+                <tr>
+                    <td>40+</td>
+                    <td>Obese Class III</td>
+                    <td>Extremely high</td>
+                </tr>
+            </table>
+            
+            <!-- Related Tools -->
+            <h2>🔗 Related Tools</h2>
+            <div class="related-tools">
+                <a href="calorie-calculator.html" class="tool-card">
+                    🔥<br>Calorie Calculator
+                </a>
+                <a href="water-intake-calculator.html" class="tool-card">
+                    💧<br>Water Intake
+                </a>
+                <a href="kg-to-lbs.html" class="tool-card">
+                    ⚖️<br>KG to LBS
+                </a>
+                <a href="cm-to-inches.html" class="tool-card">
+                    📏<br>CM to Inches
+                </a>
+            </div>
+            
+            <!-- FAQ Section -->
+            <h2>❓ Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <strong>What is a healthy BMI for adults?</strong>
+                <p>A healthy BMI for adults is between 18.5 and 24.9. Below 18.5 is underweight and above 25 is overweight.</p>
+            </div>
+            
+            <div class="faq-item">
+                <strong>Is BMI accurate for everyone?</strong>
+                <p>BMI is a useful screening tool but not perfect. It does not account for muscle mass, bone density or age. Athletes may have a high BMI but still be healthy.</p>
+            </div>
+            
+            <div class="faq-item">
+                <strong>What BMI is considered obese?</strong>
+                <p>A BMI of 30 or above is classified as obese. A BMI of 40 or more is classified as severely obese.</p>
+            </div>
+            
+            <div class="faq-item">
+                <strong>How accurate is this calculator?</strong>
+                <p>This calculator is very accurate. It uses the standard formula recommended by health organizations worldwide. Your result is only as accurate as the measurements you enter.</p>
+            </div>
+            
+            <a href="index.html" class="home-link">← Back to Home / All Tools</a>
+        </div>
+        
+        <footer>
+            © 2025 QuickConvert Tools · Free forever · No signup needed
+        </footer>
+    </div>
+    
+    <script>
+        function calculateBMI() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const heightM = parseFloat(document.getElementById('height-m').value) || 
+                           parseFloat(document.getElementById('height-cm').value) / 100;
+            
+            if (!weight || !heightM || weight <= 0 || heightM <= 0) {
+                alert('Please enter valid weight and height');
+                return;
+            }
+            
+            const bmi = weight / (heightM * heightM);
+            const roundedBMI = bmi.toFixed(1);
+            
+            let category = '';
+            let categoryClass = '';
+            
+            if (bmi < 18.5) {
+                category = '⚠️ Underweight';
+                categoryClass = 'underweight';
+            } else if (bmi < 25) {
+                category = '✅ Normal Weight';
+                categoryClass = 'normal';
+            } else if (bmi < 30) {
+                category = '⚠️ Overweight';
+                categoryClass = 'overweight';
+            } else {
+                category = '🔴 Obese';
+                categoryClass = 'obese';
+            }
+            
+            document.getElementById('bmi-value').textContent = roundedBMI;
+            const categoryEl = document.getElementById('bmi-category');
+            categoryEl.textContent = category;
+            categoryEl.className = 'bmi-category ' + categoryClass;
+            
+            document.getElementById('result').classList.add('show');
+        }
+        
+        // Allow Enter key to calculate
+        document.getElementById('weight').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') calculateBMI();
+        });
+        document.getElementById('height-m').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') calculateBMI();
+        });
+        document.getElementById('height-cm').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') calculateBMI();
+        });
+    </script>
+</body>
+</html>
