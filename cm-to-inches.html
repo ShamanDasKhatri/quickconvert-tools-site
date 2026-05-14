@@ -4,303 +4,87 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <title>CM to Inches Converter | Precise & Fractional Conversion Tool</title>
-    <meta name="description" content="Calculate Centimeters to Inches with 100% accuracy. Includes decimal, fractional (1/16th), and feet+inches output. Perfect for height, engineering, and DIY.">
-    <meta name="keywords" content="cm to inches, centimeters to inches formula, 170cm in inches, fractional inch calculator, metric to imperial height">
+    <title>Inches to CM Converter | Accurate Inch to Centimeter Tool</title>
+    <meta name="description" content="Convert Inches to Centimeters with 100% precision. Includes decimal results and technical conversion tables. Standard international 2.54 conversion.">
     
-    <link rel="canonical" href="https://quickconvert-tools-site.vercel.app/cm-to-inches.html">
-    <meta property="og:title" content="Precision CM to Inches Converter">
-    <meta property="og:description" content="Accurate metric to imperial conversions with fractional results and height breakdown.">
+    <link rel="canonical" href="https://quickconvert-tools-site.vercel.app/inches-to-cm.html">
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [{
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://quickconvert-tools-site.vercel.app/"
+        "@type": "ListItem", "position": 1, "name": "Home", "item": "https://quickconvert-tools-site.vercel.app/"
       },{
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Unit Converters",
-        "item": "https://quickconvert-tools-site.vercel.app/converters"
-      },{
-        "@type": "ListItem",
-        "position": 3,
-        "name": "CM to Inches",
-        "item": "https://quickconvert-tools-site.vercel.app/cm-to-inches.html"
+        "@type": "ListItem", "position": 2, "name": "Inches to CM", "item": "https://quickconvert-tools-site.vercel.app/inches-to-cm.html"
       }]
     }
     </script>
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Pro CM to Inches Converter",
-      "applicationCategory": "UnitConverter",
-      "operatingSystem": "Any",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    }
-    </script>
-
     <style>
-        :root {
-            --brand: #2563eb;
-            --brand-dark: #1e40af;
-            --accent: #f59e0b;
-            --text-main: #1f2937;
-            --bg-page: #36454F;
-        }
-
-        body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background-color: var(--bg-page);
-            color: var(--text-main);
-            margin: 0;
-            line-height: 1.6;
-        }
-
-        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
-
-        /* BREADCRUMB UI */
-        .breadcrumb-nav {
-            padding: 10px 0;
-            font-size: 0.85rem;
-            color: #64748b;
-        }
-        .breadcrumb-nav a { color: var(--brand); text-decoration: none; }
-        .breadcrumb-nav a:hover { text-decoration: underline; }
-
-        /* ENHANCED CALCULATOR UI */
+        :root { --brand: #2563eb; --brand-dark: #1e40af; --text: #1f2937; --bg: #f8fafc; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 20px; line-height: 1.6; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        
+        /* SYNCED UI WITH CM-TO-INCHES */
         .calculator-card {
-            background: white;
-            border-radius: 24px;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-            padding: 50px 40px;
-            margin-bottom: 40px;
-            border: 1px solid #6082B6;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            background: white; border-radius: 24px; padding: 40px; margin-bottom: 40px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); border-top: 8px solid #10b981; /* Green for Inverse tool */
         }
 
-        .header-area { text-align: center; margin-bottom: 40px; }
-        .header-area h1 { font-size: 2.5rem; color: var(--brand-dark); margin: 0; letter-spacing: -0.025em; }
-        .header-area p { color: #64748b; font-size: 1.1rem; margin-top: 8px; }
+        .calc-wrapper { display: flex; gap: 20px; background: #f0fdf4; padding: 20px; border-radius: 20px; border: 1px solid #dcfce7; }
+        @media (max-width: 768px) { .calc-wrapper { flex-direction: column; } }
 
-        .calc-container {
-            width: 100%;
-            max-width: 800px;
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 24px;
-            background: #f8fafc;
-            padding: 24px;
-            border-radius: 20px;
-            border: 1px solid #e2e8f0;
-        }
+        .input-side { flex: 1; padding: 20px; }
+        input { width: 100%; padding: 18px; border: 2px solid #cbd5e1; border-radius: 12px; font-size: 2rem; font-weight: 800; color: #065f46; }
 
-        @media (max-width: 768px) { .calc-container { grid-template-columns: 1fr; } }
-
-        .input-side { display: flex; flex-direction: column; justify-content: center; }
-        .input-group label { display: block; font-weight: 700; margin-bottom: 12px; font-size: 0.85rem; text-transform: uppercase; color: #475569; letter-spacing: 0.05em; }
-        .input-group input {
-            width: 100%;
-            padding: 20px;
-            border: 2px solid #cbd5e1;
-            border-radius: 16px;
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--brand-dark);
-            background: white;
-            transition: all 0.2s ease;
-        }
-        .input-group input:focus { border-color: var(--brand); outline: none; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1); transform: scale(1.02); }
-
-        .results-side {
-            background: var(--brand);
-            padding: 30px;
-            border-radius: 16px;
-            text-align: center;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
-        }
-
-        .res-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; opacity: 0.9; }
-        .res-main { display: block; font-size: 3.5rem; font-weight: 900; line-height: 1; margin-bottom: 15px; }
-        .res-sub { font-size: 1.4rem; font-weight: 500; opacity: 0.95; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 15px; }
-        .res-fraction { font-size: 1.1rem; color: var(--accent); font-weight: 700; margin-top: 10px; display: block; }
-
-        /* CONTENT SECTIONS */
-        .content-section { background: white; border-radius: 24px; padding: 60px; margin-bottom: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
-        .content-section h2 { font-size: 2rem; color: var(--brand-dark); margin: 40px 0 20px; border-left: 6px solid var(--brand); padding-left: 20px; }
-        .content-section h3 { font-size: 1.5rem; color: var(--text-main); margin-top: 35px; }
-        .content-section p { margin-bottom: 20px; font-size: 1.05rem; color: #475569; }
-
-        .pro-table { width: 100%; border-collapse: collapse; margin: 30px 0; border-radius: 12px; overflow: hidden; }
-        .pro-table th { background: #f8fafc; color: #475569; padding: 18px; font-weight: 700; text-align: left; border-bottom: 2px solid #e2e8f0; }
-        .pro-table td { padding: 18px; border-bottom: 1px solid #f1f5f9; }
-
-        .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 40px 0; }
-        .feature-item { padding: 24px; background: #f8fafc; border-radius: 16px; text-align: center; border: 1px solid #e2e8f0; transition: transform 0.2s; }
-        .feature-item:hover { transform: translateY(-5px); }
-
-        footer { text-align: center; padding: 60px 20px; color: #64748b; font-size: 0.9rem; border-top: 1px solid #e2e8f0; margin-top: 40px; }
+        .results-side { flex: 1; background: #065f46; padding: 30px; border-radius: 16px; text-align: center; color: white; display: flex; flex-direction: column; justify-content: center; }
+        .res-main { display: block; font-size: 3.5rem; font-weight: 900; line-height: 1; }
+        
+        .nav-hub { margin-top: 20px; text-align: center; font-weight: bold; }
+        .nav-hub a { color: var(--brand); text-decoration: none; padding: 0 10px; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <nav class="breadcrumb-nav">
-        <a href="/">Home</a> &gt; <a href="/converters">Converters</a> &gt; CM to Inches
-    </nav>
-
     <div class="calculator-card">
-        <div class="header-area">
-            <h1>CM to Inches Converter</h1>
-            <p>High-precision unit conversion for engineering and design</p>
+        <div class="header-area" style="text-align:center; margin-bottom:30px;">
+            <h1>Inches to CM Converter</h1>
+            <p>Professional Imperial to Metric conversion</p>
         </div>
 
-        <div class="calc-container">
+        <div class="calc-wrapper">
             <div class="input-side">
-                <div class="input-group">
-                    <label for="cmVal">Centimeters (cm)</label>
-                    <input type="number" id="cmVal" placeholder="0" step="any" oninput="doUpdate()" autofocus>
-                </div>
+                <label style="display:block; font-weight:bold; margin-bottom:10px; color:#64748b;">Inches (in)</label>
+                <input type="number" id="inVal" placeholder="0" oninput="convertInToCm()">
             </div>
             <div class="results-side">
-                <span class="res-label">Inches (Decimal)</span>
-                <strong class="res-main" id="outDec">0.00"</strong>
-                <div class="res-sub" id="outFeet">0 ft 0 in</div>
-                <span class="res-fraction" id="outFrac"></span>
+                <span style="font-size:0.75rem; text-transform:uppercase; opacity:0.8;">Centimeters (cm)</span>
+                <strong class="res-main" id="cmOut">0.00</strong>
             </div>
+        </div>
+
+        <div class="nav-hub">
+            <span>Related Tools:</span>
+            <a href="cm-to-inches.html">CM to Inches</a> | 
+            <a href="#">Meters to Feet</a>
         </div>
     </div>
 
-    <div class="content-section">
-        <div class="feature-grid">
-            <div class="feature-item">
-                <strong>4-Decimal Accuracy</strong>
-                <p>Perfect for technical blueprints and CAD projects.</p>
-            </div>
-            <div class="feature-item">
-                <strong>Instant Results</strong>
-                <p>Real-time calculation as you type—no clicking required.</p>
-            </div>
-            <div class="feature-item">
-                <strong>Smart Fractions</strong>
-                <p>Translates complex decimals into usable 1/16" tape increments.</p>
-            </div>
-        </div>
-
-        <h2>Deep Dive: The Science of Metric to Imperial Conversion</h2>
-        <p>In today's globalized world, the need to jump between the <strong>Metric System (SI)</strong> and the <strong>Imperial System</strong> is more common than ever. While most of the world operates on meters and centimeters, the United States, Liberia, and Myanmar still rely heavily on inches, feet, and yards. Understanding how to convert centimeters to inches precisely is not just about math; it is about ensuring compatibility across international borders.</p>
-        
-        <p>The centimeter is a base unit of length in the International System of Units, defined as 1/100th of a meter. Conversely, the inch is a unit of length in the British Imperial and United States Customary systems. Since the <strong>International Yard and Pound Agreement of 1959</strong>, the inch has been standardized to be exactly <strong>25.4 millimeters</strong>. This means that 1 inch is precisely 2.54 centimeters—a constant that our tool uses to ensure your calculations are flawless.</p>
-
-        <h3>Why Precision Matters in CM to Inch Calculations</h3>
-        <p>When you are converting small numbers, rounding might seem harmless. However, in professional fields like <strong>aerospace engineering, medicine, and architecture</strong>, even a rounding error of 0.01 can lead to catastrophic failures. For example, a 170cm measurement converted using 2.5 instead of 2.54 would result in an error of over an inch. Our tool eliminates this risk by using the full mathematical constant for every calculation.</p>
-
-        <h2>Common Conversion Benchmarks</h2>
-        <table class="pro-table">
-            <thead>
-                <tr>
-                    <th>Metric (cm)</th>
-                    <th>Imperial (Inches)</th>
-                    <th>Height Equivalent</th>
-                    <th>Practical Use Case</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr><td>10 cm</td><td>3.937"</td><td>0' 3.9"</td><td>Small Handheld Tools</td></tr>
-                <tr><td>50 cm</td><td>19.685"</td><td>1' 7.7"</td><td>Carry-on Luggage Size</td></tr>
-                <tr><td>100 cm</td><td>39.370"</td><td>3' 3.4"</td><td>Standard Desk Height</td></tr>
-                <tr><td>160 cm</td><td>62.992"</td><td>5' 3"</td><td>Average Female Height</td></tr>
-                <tr><td>180 cm</td><td>70.866"</td><td>5' 10.9"</td><td>Average Male Height</td></tr>
-                <tr><td>200 cm</td><td>78.740"</td><td>6' 6.7"</td><td>Standard Door Height</td></tr>
-            </tbody>
-        </table>
-
-        <h2>Fractional Conversion: The DIY Expert's Secret</h2>
-        <p>If you are working on a woodworking project or home renovation, a decimal like "7.87 inches" is hard to find on a standard tape measure. Most American and British rulers are divided into 16ths of an inch. To bridge this gap, our converter provides a <strong>Fractional Approximation</strong>. By converting 0.87 into 14/16 (or 7/8), we give you a measurement you can actually use with your physical tools.</p>
-
-        <h3>Practical Tips for Manual Conversion</h3>
-        <p>If you find yourself without a digital tool, you can use these quick mental shortcuts:</p>
-        <ul>
-            <li><strong>The "Quick Divide" Rule:</strong> For a rough estimate, divide the cm by 2.5. This gets you within 1.6% of the real answer.</li>
-            <li><strong>The "40% Rule":</strong> Multiply the cm by 0.4. (Example: 10cm x 0.4 = 4 inches). This is very close to the actual 3.93-inch result.</li>
-        </ul>
-
-        <h2>Frequently Asked Questions</h2>
-        <div class="faq-item">
-            <strong>How many inches are in 175 cm?</strong>
-            <p>175 centimeters is equal to approximately 68.89 inches, which is 5 feet and 8.9 inches.</p>
-        </div>
-        <div class="faq-item">
-            <strong>Is the conversion factor exactly 2.54?</strong>
-            <p>Yes. By international agreement, 1 inch is defined as exactly 25.4 millimeters, making 2.54 the permanent and exact constant for cm to inch conversion.</p>
-        </div>
-        <div class="faq-item">
-            <strong>What is the difference between cm and inches?</strong>
-            <p>Centimeters are part of the metric system (base 10), making them easier for scientific scaling. Inches are part of the imperial system (often base 12), which is historically tied to human body proportions.</p>
-        </div>
+    <div style="background:white; padding:40px; border-radius:24px;">
+        <h2>How to Convert Inches to Centimeters</h2>
+        <p>To convert from the imperial system (inches) to the metric system (centimeters), you multiply the inch value by the constant <strong>2.54</strong>. This is the exact international standard used in science, manufacturing, and global trade.</p>
+        <code style="display:block; background:#f1f5f9; padding:15px; border-radius:8px; text-align:center; font-size:1.2rem;">CM = Inches × 2.54</code>
     </div>
-
-    <footer>
-        &copy; 2026 QuickConvert Tools · Professional Grade Measurement Utilities · No Tracking
-    </footer>
 </div>
 
 <script>
-    function getFraction(decimal) {
-        if (decimal === 0) return "";
-        const whole = Math.floor(decimal);
-        const remainder = decimal - whole;
-        
-        let bestNumerator = Math.round(remainder * 16);
-        if (bestNumerator === 0) return whole === 0 ? "" : whole + '"';
-        if (bestNumerator === 16) return (whole + 1) + '"';
-
-        let denominator = 16;
-        while (bestNumerator % 2 === 0 && denominator > 1) {
-            bestNumerator /= 2;
-            denominator /= 2;
-        }
-
-        return (whole > 0 ? whole + " " : "") + bestNumerator + "/" + denominator + '"';
-    }
-
-    function doUpdate() {
-        const val = parseFloat(document.getElementById('cmVal').value);
-        const outDec = document.getElementById('outDec');
-        const outFeet = document.getElementById('outFeet');
-        const outFrac = document.getElementById('outFrac');
-
-        if (isNaN(val) || val < 0) {
-            outDec.innerText = '0.00"';
-            outFeet.innerText = '0 ft 0 in';
-            outFrac.innerText = '';
-            return;
-        }
-
-        const totalInches = val / 2.54;
-        const feet = Math.floor(totalInches / 12);
-        const remInches = (totalInches % 12).toFixed(2);
-        
-        outDec.innerText = totalInches.toFixed(2) + '"';
-        outFeet.innerText = feet + " ft " + remInches + " in";
-        outFrac.innerText = "Approx: " + getFraction(totalInches);
+    function convertInToCm() {
+        const val = parseFloat(document.getElementById('inVal').value);
+        if(isNaN(val)) return;
+        document.getElementById('cmOut').innerText = (val * 2.54).toFixed(2);
     }
 </script>
-
 </body>
+</html>
