@@ -33,7 +33,54 @@
             padding: 0;
             box-sizing: border-box;
         }
-        
+        .tools-grid {
+    padding: 50px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.tool-card {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: #1f2937;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+    display: block;
+    text-align: center;
+}
+
+.tool-card:hover {
+    transform: translateY(-5px);
+    border-color: #6366f1;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.tool-card .icon {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #6366f1;
+    margin-bottom: 15px;
+}
+
+.tool-card h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.25rem;
+}
+
+.tool-card p {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin: 0;
+}
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
             background: #f8f9fa;
@@ -322,7 +369,24 @@
                 </a>
             </div>
         </div>
+        <section class="tools-grid">
+    <h2>Popular Unit Converters</h2>
+    <div class="grid-container">
         
+        <a href="cm-to-inches.html" class="tool-card">
+            <div class="icon">cm → in</div>
+            <h3>CM to Inches</h3>
+            <p>Convert centimeters to inches with fractional accuracy (1/16th).</p>
+        </a>
+
+        <a href="inches-to-cm.html" class="tool-card">
+            <div class="icon">in → cm</div>
+            <h3>Inches to CM</h3>
+            <p>Convert imperial inches to metric centimeters instantly.</p>
+        </a>
+
+    </div>
+</section>
         <div class="category-section">
             <div class="category-header">
                 <h3>❤️ Health</h3>
