@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convert Tablespoons to Cups easily for your cooking recipes.">
+    <title>Tablespoons to Cups - QuickConvert Tools</title>
+    <style>
+        :root { --primary: #667eea; --secondary: #764ba2; --dark: #333; --light: #f4f4f9; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; color: var(--dark); }
+        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); width: 100%; max-width: 500px; text-align: center; margin-top: 50px; }
+        h1 { margin-bottom: 20px; color: var(--secondary); font-size: 24px; }
+        .input-group { margin-bottom: 15px; text-align: left; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 14px; }
+        input, select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; transition: border 0.3s; }
+        input:focus { border-color: var(--primary); outline: none; }
+        button { background: var(--primary); color: white; border: none; padding: 15px; border-radius: 8px; width: 100%; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        button:hover { background: var(--secondary); transform: translateY(-2px); }
+        .result-box { margin-top: 20px; padding: 15px; background: #eef2ff; border-radius: 8px; display: none; }
+        .result-box.show { display: block; }
+        .home-link { display: inline-block; margin-top: 20px; color: white; text-decoration: none; font-size: 14px; opacity: 0.8; transition: 0.3s; }
+        .home-link:hover { opacity: 1; text-decoration: underline; }
+        footer { margin-top: auto; padding: 20px; color: white; font-size: 12px; opacity: 0.7; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tablespoons to Cups</h1>
+        <div class="input-group"><label>Tablespoons (tbsp)</label><input type="number" id="tbsp"></div>
+        <button onclick="calculate()">Calculate Now</button>
+        <div id="result" class="result-box">
+            <p id="result-text" style="font-size: 18px; font-weight: bold;"></p>
+        </div>
+    </div>
+    <a href="index.html" class="home-link">← Back to All Tools</a>
+    <footer>© 2025 QuickConvert Tools - Fast & SEO Optimized</footer>
+    <script>function calculate() {
+        const t = parseFloat(document.getElementById('tbsp').value);
+        if(t) {
+            const cups = (t / 16).toFixed(3);
+            document.getElementById('result-text').innerText = `${cups} Cups`;
+            document.getElementById('result').classList.add('show');
+        }
+    }</script>
+</body>
+</html>
