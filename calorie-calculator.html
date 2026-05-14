@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Calorie Calculator - Calculate daily calories needed based on age, weight, height and activity level. Uses Mifflin-St Jeor equation.">
+    <meta name="keywords" content="calorie calculator, daily calories, diet calculator, calorie needs">
+    <meta name="author" content="QuickConvert Tools">
+    <title>Calorie Calculator - Calculate Daily Calories Free</title>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Calorie Calculator",
+      "description": "Free Calorie Calculator - Calculate daily calories needed",
+      "url": "https://quickconvert-tools-site.vercel.app/calorie-calculator.html"
+    }
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .breadcrumb {
+            padding: 15px 20px;
+            background: #f5f5f5;
+            font-size: 0.9em;
+            color: #666;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .content {
+            padding: 40px 20px;
+        }
+        
+        .calculator-section {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1em;
+            font-family: inherit;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .btn-calculate {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .result-section {
+            margin-top: 30px;
+            padding: 25px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+            display: none;
+        }
+        
+        .result-section.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .calories-value {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        h2 {
+            color: #333;
+            margin: 30px 0 15px 0;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .info-box {
+            background: #f0f4ff;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 6px;
+        }
+        
+        .related-tools {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .tool-card {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            text-align: center;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .tool-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        footer {
+            background: #f5f5f5;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 1px solid #ddd;
+        }
+        
+        .home-link {
+            display: inline-block;
+            margin: 20px 0;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .home-link:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .calories-value {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔥 Daily Calorie Calculator</h1>
+            <p>Calculate how many calories you need per day to maintain, lose or gain weight</p>
+        </header>
+        
+        <div class="breadcrumb">
+            <a href="index.html">← Home</a> / Calorie Calculator
+        </div>
+        
+        <div class="content">
+            <div class="calculator-section">
+                <h2>Your Details</h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="age">Age (years)</label>
+                        <input type="number" id="age" placeholder="Enter your age" min="0" max="150">
+                    </div>
+                    <div class="form-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" placeholder="Enter your weight" min="0" step="0.1">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="height">Height (cm)</label>
+                        <input type="number" id="height" placeholder="Enter your height" min="0" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="activity">Activity Level</label>
+                    <select id="activity">
+                        <option value="1.2">Sedentary (little or no exercise)</option>
+                        <option value="1.375">Lightly active (1-3 days/week)</option>
+                        <option value="1.55" selected>Moderately active (3-5 days/week)</option>
+                        <option value="1.725">Very active (6-7 days/week)</option>
+                        <option value="1.9">Super active (physical job + exercise)</option>
+                    </select>
+                </div>
+                
+                <button class="btn-calculate" onclick="calculateCalories()">Calculate Calories ➜</button>
+            </div>
+            
+            <div class="result-section" id="result">
+                <h2>Daily Calories Needed</h2>
+                <div class="calories-value" id="calories-value">0</div>
+                <p id="calories-explanation" style="text-align: center; color: #666;"></p>
+            </div>
+            
+            <h2>How Many Calories Do You Need Per Day?</h2>
+            <div class="info-box">
+                <p>Your daily calorie needs depend on your age, weight, height, gender and activity level. This calculator uses the <strong>Mifflin-St Jeor equation</strong> — the most accurate formula recommended by dietitians for estimating daily calorie needs.</p>
+                
+                <p>To lose weight eat 500 fewer calories than your maintenance calories. To gain weight eat 500 more. For most adults maintenance calories range from 1,600 to 3,000 calories per day.</p>
+            </div>
+            
+            <h2>📊 Average Daily Calorie Needs</h2>
+            <table>
+                <tr>
+                    <th>Person</th>
+                    <th>Sedentary</th>
+                    <th>Active</th>
+                </tr>
+                <tr>
+                    <td>Woman age 20-30</td>
+                    <td>2,000 cal</td>
+                    <td>2,400 cal</td>
+                </tr>
+                <tr>
+                    <td>Woman age 40-50</td>
+                    <td>1,800 cal</td>
+                    <td>2,200 cal</td>
+                </tr>
+                <tr>
+                    <td>Man age 20-30</td>
+                    <td>2,400 cal</td>
+                    <td>3,000 cal</td>
+                </tr>
+                <tr>
+                    <td>Man age 40-50</td>
+                    <td>2,200 cal</td>
+                    <td>2,800 cal</td>
+                </tr>
+            </table>
+            
+            <h2>🔗 Related Tools</h2>
+            <div class="related-tools">
+                <a href="bmi-calculator.html" class="tool-card">❤️<br>BMI Calculator</a>
+                <a href="water-intake-calculator.html" class="tool-card">💧<br>Water Intake</a>
+            </div>
+            
+            <h2>❓ Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <strong>How many calories should I eat to lose weight?</strong>
+                <p>Eat 500 fewer calories than your maintenance calories to lose about 0.5 kg (1 lb) per week. Never go below 1,200 calories for women or 1,500 for men without medical supervision.</p>
+            </div>
+            
+            <div class="faq-item">
+                <strong>What is the Mifflin-St Jeor equation?</strong>
+                <p>It is the most accurate formula for calculating Basal Metabolic Rate (BMR). For men: BMR = 10×weight + 6.25×height – 5×age + 5. For women: BMR = 10×weight + 6.25×height – 5×age – 161.</p>
+            </div>
+            
+            <div class="faq-item">
+                <strong>Is this calculator accurate?</strong>
+                <p>Yes, this uses the scientifically proven Mifflin-St Jeor equation. However, results are estimates based on average metabolism. Individual needs vary.</p>
+            </div>
+            
+            <a href="index.html" class="home-link">← Back to Home / All Tools</a>
+        </div>
+        
+        <footer>
+            © 2025 QuickConvert Tools · Free forever · No signup needed
+        </footer>
+    </div>
+    
+    <script>
+        function calculateCalories() {
+            const age = parseFloat(document.getElementById('age').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const gender = document.getElementById('gender').value;
+            const activity = parseFloat(document.getElementById('activity').value);
+            
+            if (!age || !weight || !height) {
+                alert('Please enter all values');
+                return;
+            }
+            
+            let bmr = 0;
+            if (gender === 'male') {
+                bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+            } else {
+                bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+            }
+            
+            const tdee = Math.round(bmr * activity);
+            
+            document.getElementById('calories-value').textContent = tdee;
+            document.getElementById('calories-explanation').innerHTML = 
+                `Your daily calorie needs: <strong>${tdee} calories</strong><br>
+                To lose weight: ${Math.round(tdee - 500)} calories/day<br>
+                To gain weight: ${Math.round(tdee + 500)} calories/day`;
+            
+            document.getElementById('result').classList.add('show');
+        }
+        
+        document.getElementById('age').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') calculateCalories();
+        });
+        document.getElementById('weight').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') calculateCalories();
+        });
+        document.getElementById('height').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') calculateCalories();
+        });
+    </script>
+</body>
+</html>

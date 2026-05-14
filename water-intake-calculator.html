@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Water Intake Calculator - Calculate how much water you should drink daily based on your weight and activity level.">
+    <meta name="keywords" content="water intake calculator, daily water, hydration calculator, how much water to drink">
+    <meta name="author" content="QuickConvert Tools">
+    <title>Water Intake Calculator - Calculate Daily Water Needs Free</title>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Water Intake Calculator",
+      "description": "Free Water Intake Calculator - Calculate daily water intake needed",
+      "url": "https://quickconvert-tools-site.vercel.app/water-intake-calculator.html"
+    }
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .breadcrumb {
+            padding: 15px 20px;
+            background: #f5f5f5;
+            font-size: 0.9em;
+            color: #666;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .content {
+            padding: 40px 20px;
+        }
+        
+        .calculator-section {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1em;
+            font-family: inherit;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .btn-calculate {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .result-section {
+            margin-top: 30px;
+            padding: 25px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+            display: none;
+        }
+        
+        .result-section.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .result-value {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        h2 {
+            color: #333;
+            margin: 30px 0 15px 0;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .info-box {
+            background: #f0f4ff;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 6px;
+        }
+        
+        .related-tools {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .tool-card {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            text-align: center;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .tool-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        footer {
+            background: #f5f5f5;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 1px solid #ddd;
+        }
+        
+        .home-link {
+            display: inline-block;
+            margin: 20px 0;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .home-link:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .result-value {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💧 Water Intake Calculator</h1>
+            <p>Calculate how much water you should drink daily — based on your weight and activity level</p>
+        </header>
+        
+        <div class="breadcrumb">
+            <a href="index.html">← Home</a> / Water Intake Calculator
+        </div>
+        
+        <div class="content">
+            <div class="calculator-section">
+                <h2>Your Details</h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" placeholder="Enter your weight" min="0" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="activity">Activity Level</label>
+                        <select id="activity">
+                            <option value="0.03">Sedentary (little exercise)</option>
+                            <option value="0.035" selected>Light (1-3 days/week)</option>
+                            <option value="0.04">Moderate (3-5 days/week)</option>
+                            <option value="0.05">Very Active (6-7 days/week)</option>
+                            <option value="0.065">Extremely Active (daily intense)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button class="btn-calculate" onclick="calculateWater()">Calculate Water Intake ➜</button>
+            </div>
+            
+            <div class="result-section" id="result">
+                <h2>Daily Water Intake</h2>
+                <div class="result-value" id="result-value">0 L</div>
+                <p id="result-details" style="text-align: center; color: #666; font-size: 1.1em; margin-top: 10px;"></p>
+            </div>
+            
+            <h2>How Much Water Should You Drink?</h2>
+            <div class="info-box">
+                <p>The amount of water you need depends on your weight and activity level. A common recommendation is to drink about 30-35 ml of water per kg of body weight daily.</p>
+                
+                <p>However, if you exercise regularly or live in a hot climate, you'll need more water to stay hydrated and support your body's functions.</p>
+                
+                <p><strong style="color: #667eea;">Formula: Daily Water = Weight (kg) × 30-50 ml (depending on activity)</strong></p>
+            </div>
+            
+            <h2>📊 Water Intake Guide</h2>
+            <table>
+                <tr>
+                    <th>Activity Level</th>
+                    <th>Daily Intake</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>Sedentary</td>
+                    <td>Weight × 30 ml</td>
+                    <td>Little to no exercise</td>
+                </tr>
+                <tr>
+                    <td>Light</td>
+                    <td>Weight × 35 ml</td>
+                    <td>1-3 days exercise per week</td>
+                </tr>
+                <tr>
+                    <td>Moderate</td>
+                    <td>Weight × 40 ml</td>
+                    <td>3-5 days exercise per week</td>
+                </tr>
+                <tr>
+                    <td>Very Active</td>
+                    <td>Weight × 50 ml</td>
+                    <td>6-7 days exercise per week</td>
+                </tr>
+                <tr>
+                    <td>Extremely Active</td>
+                    <td>Weight × 65 ml</td>
+                    <td>Daily intense exercise</td>
+                </tr>
+            </table>
+            
+            <h2>🔗 Related Tools</h2>
+            <div class="related-tools">
+                <a href="bmi-calculator.html" class="tool-card">❤️<br>BMI Calculator</a>
+                <a href="calorie-calculator.html" class="tool-card">🔥<br>Calorie Calculator</a>
+                <a href="cups-to-ml.html" class="tool-card">☕<br>Cups to ML</a>
+            </div>
+            
+            <h2>❓ Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <strong>How much water should I drink per day?</strong>
+                <p>A general guideline is 8 glasses (2 liters) per day, but your individual needs depend on your weight, activity level, climate and health. Use this calculator for a personalized recommendation.</p>
+            </div>
+            
+            <div class="faq-item">
+                <strong>Can I drink too much water?</strong>
+                <p>Yes, drinking excessive water in a short time can cause hyponatremia (low sodium levels). However, drinking recommended amounts throughout the day is safe.</p>
+            </div>
+            
+            <div class="faq-item">
+                <strong>Does caffeine affect water intake needs?</strong>
+                <p>Caffeine is a mild diuretic, so you may need slightly more water if you drink coffee or tea. Add 200-300 ml extra water for each caffeinated drink.</p>
+            </div>
+            
+            <div class="faq-item">
+                <strong>Does exercise increase water needs?</strong>
+                <p>Yes, significantly. During exercise, you lose water through sweat. This calculator accounts for activity level to give you an accurate recommendation.</p>
+            </div>
+            
+            <a href="index.html" class="home-link">← Back to Home / All Tools</a>
+        </div>
+        
+        <footer>
+            © 2025 QuickConvert Tools · Free forever · No signup needed
+        </footer>
+    </div>
+    
+    <script>
+        function calculateWater() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const activity = parseFloat(document.getElementById('activity').value);
+            
+            if (!weight || weight <= 0) {
+                alert('Please enter a valid weight');
+                return;
+            }
+            
+            const dailyWaterMl = weight * activity * 1000;
+            const dailyWaterL = (dailyWaterMl / 1000).toFixed(2);
+            const cups = (dailyWaterMl / 240).toFixed(1);
+            
+            document.getElementById('result-value').textContent = dailyWaterL + ' L';
+            document.getElementById('result-details').innerHTML = 
+                `Approximately <strong>${cups} cups per day</strong><br>
+                or about <strong>${(dailyWaterMl / 250).toFixed(0)} glasses</strong> (250ml each)`;
+            
+            document.getElementById('result').classList.add('show');
+        }
+        
+        document.getElementById('weight').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') calculateWater();
+        });
+    </script>
+</body>
+</html>

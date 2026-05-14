@@ -1,97 +1,392 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KG to LBS Converter - Free Online Tool</title>
-  <meta name="description" content="Convert kilograms to pounds instantly. Free online KG to LBS converter. No signup needed.">
-  <style>
-    body { font-family: Arial, sans-serif; background: #f5f5f5; margin: 0; padding: 0; }
-    header { background: #2563eb; color: white; padding: 15px 20px; font-size: 22px; font-weight: bold; }
-    header span { font-size: 14px; font-weight: normal; margin-left: 10px; opacity: 0.8; }
-    .container { max-width: 600px; margin: 40px auto; background: white; border-radius: 12px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-    h1 { color: #1e293b; font-size: 24px; margin-bottom: 8px; }
-    p { color: #64748b; margin-bottom: 24px; }
-    input { width: 100%; padding: 14px; font-size: 18px; border: 2px solid #e2e8f0; border-radius: 8px; margin-bottom: 12px; box-sizing: border-box; }
-    input:focus { outline: none; border-color: #2563eb; }
-    button { width: 100%; padding: 14px; background: #2563eb; color: white; font-size: 18px; border: none; border-radius: 8px; cursor: pointer; }
-    button:hover { background: #1d4ed8; }
-    .result { margin-top: 20px; padding: 16px; background: #f0fdf4; border: 2px solid #bbf7d0; border-radius: 8px; font-size: 22px; color: #15803d; text-align: center; display: none; }
-    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-    table th { background: #eff6ff; color: #2563eb; padding: 10px; text-align: left; font-size: 14px; }
-    table td { padding: 10px; border-bottom: 1px solid #e2e8f0; font-size: 14px; color: #64748b; }
-    .related { margin-top: 30px; border-top: 1px solid #e2e8f0; padding-top: 20px; }
-    .related h3 { color: #1e293b; font-size: 16px; margin-bottom: 12px; }
-    .related a { display: inline-block; margin: 4px; padding: 8px 14px; background: #eff6ff; color: #2563eb; border-radius: 6px; text-decoration: none; font-size: 14px; }
-    .faq { margin-top: 30px; }
-    .faq h3 { color: #1e293b; font-size: 18px; margin-bottom: 16px; }
-    .faq-item { margin-bottom: 16px; }
-    .faq-item b { color: #1e293b; display: block; margin-bottom: 4px; }
-    .faq-item p { margin: 0; color: #64748b; font-size: 14px; }
-    footer { text-align: center; padding: 20px; color: #94a3b8; font-size: 13px; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free KG to LBS Converter - Convert kilograms to pounds instantly. Used for fitness, diet tracking, shipping and daily use.">
+    <meta name="keywords" content="kg to lbs, kilogram to pound, weight converter, convert kg to pounds">
+    <meta name="author" content="QuickConvert Tools">
+    <title>KG to LBS Converter - Convert Kilograms to Pounds Free</title>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "KG to LBS Converter",
+      "description": "Free KG to LBS Converter - Convert kilograms to pounds instantly",
+      "url": "https://quickconvert-tools-site.vercel.app/kg-to-lbs.html"
+    }
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .breadcrumb {
+            padding: 15px 20px;
+            background: #f5f5f5;
+            font-size: 0.9em;
+            color: #666;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .content {
+            padding: 40px 20px;
+        }
+        
+        .calculator-section {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1em;
+            font-family: inherit;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .btn-calculate {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .result-section {
+            margin-top: 30px;
+            padding: 25px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+            display: none;
+        }
+        
+        .result-section.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .result-value {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        h2 {
+            color: #333;
+            margin: 30px 0 15px 0;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .info-box {
+            background: #f0f4ff;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 6px;
+        }
+        
+        .related-tools {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .tool-card {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            text-align: center;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .tool-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        footer {
+            background: #f5f5f5;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 1px solid #ddd;
+        }
+        
+        .home-link {
+            display: inline-block;
+            margin: 20px 0;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .home-link:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .result-value {
+                font-size: 2em;
+            }
+        }
+    </style>
 </head>
 <body>
-<header>
-  🔧 QuickConvert Tools
-  <span>Free online converters</span>
-</header>
-<div class="container">
-  <h1>KG to LBS Converter</h1>
-  <p>Type a number in kilograms below and get the answer in pounds instantly — no signup needed.</p>
-  <input type="number" id="kg" placeholder="Enter kilograms (e.g. 70)">
-  <button onclick="convert()">Convert to LBS ➜</button>
-  <div class="result" id="result"></div>
-
-  <table>
-    <tr><th>Kilograms (KG)</th><th>Pounds (LBS)</th></tr>
-    <tr><td>1 kg</td><td>2.205 lbs</td></tr>
-    <tr><td>5 kg</td><td>11.023 lbs</td></tr>
-    <tr><td>10 kg</td><td>22.046 lbs</td></tr>
-    <tr><td>50 kg</td><td>110.231 lbs</td></tr>
-    <tr><td>70 kg</td><td>154.324 lbs</td></tr>
-    <tr><td>100 kg</td><td>220.462 lbs</td></tr>
-  </table>
-
-  <div class="related">
-    <h3>🔗 Also try these tools:</h3>
-    <a href="/">MM to Inches</a>
-    <a href="/cm-to-inches">CM to Inches</a>
-    <a href="/age-calculator">Age Calculator</a>
-    <a href="/word-counter">Word Counter</a>
-  </div>
-  <div class="faq">
-    <h3>Common Questions</h3>
-    <div class="faq-item">
-      <b>How many pounds is 1 kg?</b>
-      <p>1 kilogram equals 2.2046 pounds.</p>
+    <div class="container">
+        <header>
+            <h1>⚖️ KG to LBS Converter</h1>
+            <p>Convert kilograms to pounds instantly — used for fitness, diet tracking, shipping and everyday weight conversion</p>
+        </header>
+        
+        <div class="breadcrumb">
+            <a href="index.html">← Home</a> / KG to LBS Converter
+        </div>
+        
+        <div class="content">
+            <div class="calculator-section">
+                <h2>Enter Kilograms (kg)</h2>
+                <div class="form-group">
+                    <label for="kg">Weight in Kilograms</label>
+                    <input type="number" id="kg" placeholder="Enter kg" min="0" step="0.1" oninput="convertKgToLbs()">
+                </div>
+                <button class="btn-calculate" onclick="convertKgToLbs()">Convert to Pounds ➜</button>
+            </div>
+            
+            <div class="result-section" id="result">
+                <h2>Result</h2>
+                <div class="result-value" id="result-value">0 lbs</div>
+            </div>
+            
+            <h2>How to Convert Kilograms to Pounds</h2>
+            <div class="info-box">
+                <p>To convert kilograms to pounds, multiply the kilogram value by 2.2046. One kilogram equals 2.20462 pounds exactly.</p>
+                
+                <p><strong style="color: #667eea;">Formula: Pounds = Kilograms × 2.2046</strong></p>
+                
+                <p>This conversion is essential for international fitness tracking, medical records, food packaging and shipping. Most countries use kilograms but the USA and UK commonly use pounds for body weight.</p>
+            </div>
+            
+            <h2>📊 KG to LBS Reference Table</h2>
+            <table>
+                <tr>
+                    <th>Kilograms</th>
+                    <th>Pounds</th>
+                </tr>
+                <tr>
+                    <td>50 kg</td>
+                    <td>110.23 lbs</td>
+                </tr>
+                <tr>
+                    <td>60 kg</td>
+                    <td>132.28 lbs</td>
+                </tr>
+                <tr>
+                    <td>70 kg</td>
+                    <td>154.32 lbs</td>
+                </tr>
+                <tr>
+                    <td>80 kg</td>
+                    <td>176.37 lbs</td>
+                </tr>
+                <tr>
+                    <td>90 kg</td>
+                    <td>198.42 lbs</td>
+                </tr>
+                <tr>
+                    <td>100 kg</td>
+                    <td>220.46 lbs</td>
+                </tr>
+            </table>
+            
+            <h2>🔗 Related Tools</h2>
+            <div class="related-tools">
+                <a href="bmi-calculator.html" class="tool-card">❤️<br>BMI Calculator</a>
+                <a href="cm-to-inches.html" class="tool-card">📏<br>CM to Inches</a>
+                <a href="calorie-calculator.html" class="tool-card">🔥<br>Calorie Calculator</a>
+            </div>
+            
+            <h2>❓ Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <strong>How many pounds is 1 kg?</strong>
+                <p>1 kilogram equals 2.2046 pounds. For a quick estimate, multiply kg by 2.2.</p>
+            </div>
+            
+            <div class="faq-item">
+                <strong>How much is 70 kg in pounds?</strong>
+                <p>70 kg equals 154.32 pounds. This is a very common weight conversion for fitness tracking.</p>
+            </div>
+            
+            <div class="faq-item">
+                <strong>Is 1 kg equal to 2 pounds?</strong>
+                <p>Not exactly. 1 kg equals 2.2046 pounds. Saying 1 kg = 2 lbs is a rough estimate that is about 10% off.</p>
+            </div>
+            
+            <div class="faq-item">
+                <strong>How accurate is this converter?</strong>
+                <p>This converter uses the exact conversion factor (1 kg = 2.20462 lbs) and is 100% accurate.</p>
+            </div>
+            
+            <a href="index.html" class="home-link">← Back to Home / All Tools</a>
+        </div>
+        
+        <footer>
+            © 2025 QuickConvert Tools · Free forever · No signup needed
+        </footer>
     </div>
-    <div class="faq-item">
-      <b>How many kg is 1 pound?</b>
-      <p>1 pound equals 0.4536 kilograms.</p>
-    </div>
-    <div class="faq-item">
-      <b>How much is 70 kg in pounds?</b>
-      <p>70 kilograms equals 154.32 pounds.</p>
-    </div>
-    <div class="faq-item">
-      <b>Is this converter accurate?</b>
-      <p>Yes. We use the exact official formula: pounds = kg multiplied by 2.2046.</p>
-    </div>
-  </div>
-</div>
-<footer>
-  © 2025 QuickConvert Tools — Free online tools for everyone
-</footer>
-<script>
-  function convert() {
-    var kg = document.getElementById('kg').value;
-    if (!kg) { alert('Please enter a number first!'); return; }
-    var lbs = (kg * 2.2046).toFixed(3);
-    var result = document.getElementById('result');
-    result.style.display = 'block';
-    result.innerHTML = '✅ ' + kg + ' kg = <b>' + lbs + ' pounds</b>';
-  }
-</script>
+    
+    <script>
+        function convertKgToLbs() {
+            const kg = parseFloat(document.getElementById('kg').value);
+            
+            if (!kg || kg < 0) {
+                document.getElementById('result').classList.remove('show');
+                return;
+            }
+            
+            const lbs = (kg * 2.20462).toFixed(2);
+            document.getElementById('result-value').textContent = lbs + ' lbs';
+            document.getElementById('result').classList.add('show');
+        }
+        
+        document.getElementById('kg').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') convertKgToLbs();
+        });
+    </script>
 </body>
 </html>

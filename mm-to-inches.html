@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free MM to Inches Converter - Convert millimeters to inches instantly. Perfect for engineering, DIY and construction.">
+    <meta name="keywords" content="mm to inches, millimeter to inch, length converter, convert mm">
+    <meta name="author" content="QuickConvert Tools">
+    <title>MM to Inches Converter - Convert Millimeters Free</title>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "MM to Inches Converter",
+      "description": "Free MM to Inches Converter - Convert millimeters to inches instantly",
+      "url": "https://quickconvert-tools-site.vercel.app/mm-to-inches.html"
+    }
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .breadcrumb {
+            padding: 15px 20px;
+            background: #f5f5f5;
+            font-size: 0.9em;
+            color: #666;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .content {
+            padding: 40px 20px;
+        }
+        
+        .calculator-section {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1em;
+            font-family: inherit;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .btn-calculate {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .result-section {
+            margin-top: 30px;
+            padding: 25px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+            display: none;
+        }
+        
+        .result-section.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .result-value {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        h2 {
+            color: #333;
+            margin: 30px 0 15px 0;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .info-box {
+            background: #f0f4ff;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 6px;
+        }
+        
+        .related-tools {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .tool-card {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            text-align: center;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .tool-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        footer {
+            background: #f5f5f5;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 1px solid #ddd;
+        }
+        
+        .home-link {
+            display: inline-block;
+            margin: 20px 0;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .home-link:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .result-value {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📐 MM to Inches Converter</h1>
+            <p>Convert millimeters to inches instantly — used by engineers, builders and DIY enthusiasts worldwide</p>
+        </header>
+        
+        <div class="breadcrumb">
+            <a href="index.html">← Home</a> / MM to Inches
+        </div>
+        
+        <div class="content">
+            <div class="calculator-section">
+                <h2>Enter Millimeters (mm)</h2>
+                <div class="form-group">
+                    <label for="mm">Millimeters</label>
+                    <input type="number" id="mm" placeholder="Enter mm" min="0" step="0.1" oninput="convertMmToInches()">
+                </div>
+                <button class="btn-calculate" onclick="convertMmToInches()">Convert to Inches ➜</button>
+            </div>
+            
+            <div class="result-section" id="result">
+                <h2>Result</h2>
+                <div class="result-value" id="result-value">0 in</div>
+            </div>
+            
+            <h2>How to Convert MM to Inches</h2>
+            <div class="info-box">
+                <p>To convert millimeters to inches, divide the millimeter value by 25.4. This is because one inch is exactly equal to 25.4 millimeters — a standard defined by the international yard and pound agreement of 1959.</p>
+                
+                <p><strong style="color: #667eea;">Formula: Inches = Millimeters ÷ 25.4</strong></p>
+                
+                <p>For example, 50 mm ÷ 25.4 = 1.9685 inches. This converter is used in engineering drawings, woodworking, screen sizes, and international shipping where metric and imperial units must be mixed.</p>
+            </div>
+            
+            <h2>📊 MM to Inches Reference Table</h2>
+            <table>
+                <tr>
+                    <th>Millimeters</th>
+                    <th>Inches (decimal)</th>
+                    <th>Inches (fraction)</th>
+                </tr>
+                <tr>
+                    <td>1 mm</td>
+                    <td>0.0394 in</td>
+                    <td>3/64 in</td>
+                </tr>
+                <tr>
+                    <td>5 mm</td>
+                    <td>0.1969 in</td>
+                    <td>13/64 in</td>
+                </tr>
+                <tr>
+                    <td>10 mm</td>
+                    <td>0.3937 in</td>
+                    <td>25/64 in</td>
+                </tr>
+                <tr>
+                    <td>25.4 mm</td>
+                    <td>1.0000 in</td>
+                    <td>1 in</td>
+                </tr>
+                <tr>
+                    <td>50 mm</td>
+                    <td>1.9685 in</td>
+                    <td>1 31/32 in</td>
+                </tr>
+                <tr>
+                    <td>100 mm</td>
+                    <td>3.9370 in</td>
+                    <td>3 15/16 in</td>
+                </tr>
+            </table>
+            
+            <h2>🔗 Related Tools</h2>
+            <div class="related-tools">
+                <a href="cm-to-inches.html" class="tool-card">📏<br>CM to Inches</a>
+                <a href="kg-to-lbs.html" class="tool-card">⚖️<br>KG to LBS</a>
+                <a href="celsius-to-fahrenheit.html" class="tool-card">🌡️<br>Celsius to F</a>
+            </div>
+            
+            <h2>❓ Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <strong>How many inches is 1 mm?</strong>
+                <p>1 millimeter equals 0.03937 inches. To put it another way, 1 mm is about 1/25th of an inch.</p>
+            </div>
+            
+            <div class="faq-item">
+                <strong>How many mm is 1 inch?</strong>
+                <p>1 inch equals exactly 25.4 millimeters. This is the internationally agreed standard value used worldwide.</p>
+            </div>
+            
+            <div class="faq-item">
+                <strong>How do I convert mm to inches without a calculator?</strong>
+                <p>Divide the mm value by 25.4. A quick estimate: divide mm by 25 to get a close approximation in inches.</p>
+            </div>
+            
+            <div class="faq-item">
+                <strong>What is 10 mm in inches?</strong>
+                <p>10 mm equals 0.3937 inches, which is just under half an inch (0.4 inches).</p>
+            </div>
+            
+            <a href="index.html" class="home-link">← Back to Home / All Tools</a>
+        </div>
+        
+        <footer>
+            © 2025 QuickConvert Tools · Free forever · No signup needed
+        </footer>
+    </div>
+    
+    <script>
+        function convertMmToInches() {
+            const mm = parseFloat(document.getElementById('mm').value);
+            
+            if (!mm || mm < 0) {
+                document.getElementById('result').classList.remove('show');
+                return;
+            }
+            
+            const inches = (mm / 25.4).toFixed(4);
+            document.getElementById('result-value').textContent = inches + ' in';
+            document.getElementById('result').classList.add('show');
+        }
+        
+        document.getElementById('mm').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') convertMmToInches();
+        });
+    </script>
+</body>
+</html>
