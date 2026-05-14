@@ -3,467 +3,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Free CM to Inches Converter - Convert centimeters to inches with feet output. Perfect for height, fabric and measurement conversions.">
-    <meta name="keywords" content="cm to inches, centimeter to inch, height converter, convert cm">
-    <meta name="author" content="QuickConvert Tools">
-    <title>CM to Inches Converter - Convert Centimeters Free</title>
-    
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "CM to Inches Converter",
-      "description": "Free CM to Inches Converter - Convert centimeters to inches with feet output",
-      "url": "https://quickconvert-tools-site.vercel.app/cm-to-inches.html"
-    }
-    </script>
-    
+    <meta name="description" content="Free CM to Inches Converter - Convert centimeters to inches with feet output. Accurate height and measurement tool.">
+    <title>CM to Inches Converter - Accurate & Free</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-            color: #333;
-        }
-        
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            overflow: hidden;
-        }
-        
-        header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 40px 20px;
-            text-align: center;
-        }
-        
-        header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-        }
-        
-        header p {
-            font-size: 1.1em;
-            opacity: 0.9;
-        }
-        
-        .breadcrumb {
-            padding: 15px 20px;
-            background: #f5f5f5;
-            font-size: 0.9em;
-            color: #666;
-            border-bottom: 1px solid #ddd;
-        }
-        
-        .breadcrumb a {
-            color: #667eea;
-            text-decoration: none;
-        }
-        
-        .breadcrumb a:hover {
-            text-decoration: underline;
-        }
-        
-        .content {
-            padding: 40px 20px;
-        }
-        
-        .calculator-section {
-            background: #f9f9f9;
-            padding: 30px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-            border: 1px solid #e0e0e0;
-        }
-        
-        .form-group {
-            margin-bottom: 20px;
-        }
-        
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #333;
-        }
-        
-        input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            font-size: 1em;
-            font-family: inherit;
-        }
-        
-        input:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
-        
-        .btn-calculate {
-            width: 100%;
-            padding: 15px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 1.1em;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        
-        .btn-calculate:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
-        }
-        
-        .result-section {
-            margin-top: 30px;
-            padding: 25px;
-            background: white;
-            border-radius: 8px;
-            border: 2px solid #667eea;
-            display: none;
-        }
-        
-        .result-section.show {
-            display: block;
-            animation: slideIn 0.3s ease;
-        }
-        
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        .result-value {
-            font-size: 2.5em;
-            font-weight: bold;
-            color: #667eea;
-            text-align: center;
-            margin: 20px 0;
-        }
-        
-        h2 {
-            color: #333;
-            margin: 30px 0 15px 0;
-            font-size: 1.5em;
-            border-bottom: 3px solid #667eea;
-            padding-bottom: 10px;
-        }
-        
-        .info-box {
-            background: #f0f4ff;
-            padding: 20px;
-            border-left: 4px solid #667eea;
-            margin: 20px 0;
-            border-radius: 4px;
-        }
-        
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            background: white;
-        }
-        
-        th, td {
-            padding: 12px;
-            text-align: left;
-            border-bottom: 1px solid #ddd;
-        }
-        
-        th {
-            background: #667eea;
-            color: white;
-            font-weight: 600;
-        }
-        
-        tr:hover {
-            background: #f9f9f9;
-        }
-        
-        .faq-item {
-            margin-bottom: 15px;
-            background: #f9f9f9;
-            padding: 15px;
-            border-radius: 6px;
-        }
-        
-        .related-tools {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin: 20px 0;
-        }
-        
-        .tool-card {
-            padding: 15px;
-            border: 2px solid #ddd;
-            border-radius: 6px;
-            text-align: center;
-            transition: all 0.3s;
-            text-decoration: none;
-            color: inherit;
-        }
-        
-        .tool-card:hover {
-            border-color: #667eea;
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
-            transform: translateY(-3px);
-        }
-        
-        footer {
-            background: #f5f5f5;
-            padding: 20px;
-            text-align: center;
-            color: #666;
-            font-size: 0.9em;
-            border-top: 1px solid #ddd;
-        }
-        
-        .home-link {
-            display: inline-block;
-            margin: 20px 0;
-            color: #667eea;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        
-        .home-link:hover {
-            text-decoration: underline;
-        }
-        
-        @media (max-width: 600px) {
-            header h1 {
-                font-size: 1.8em;
-            }
-            
-            .result-value {
-                font-size: 2em;
-            }
-        }
+        /* Aapka Style yahan aayega (Wahi jo pehle tha) */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); overflow: hidden; }
+        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px 20px; text-align: center; }
+        .content { padding: 40px 20px; }
+        .calculator-section { background: #f9f9f9; padding: 30px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        input { width: 100%; padding: 12px; margin-top: 10px; border: 1px solid #ddd; border-radius: 6px; }
+        .btn-calculate { width: 100%; padding: 15px; background: #764ba2; color: white; border: none; border-radius: 6px; margin-top: 20px; cursor: pointer; }
+        .result-section { margin-top: 30px; padding: 25px; border: 2px solid #667eea; border-radius: 8px; display: none; text-align: center; }
+        .result-section.show { display: block; }
+        .result-value { font-size: 2.5em; font-weight: bold; color: #667eea; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background: #667eea; color: white; }
+        .seo-content { line-height: 1.8; color: #444; }
+        .related-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; }
+        .tool-card { padding: 15px; border: 1px solid #ddd; text-decoration: none; text-align: center; border-radius: 8px; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
             <h1>📏 CM to Inches Converter</h1>
-            <p>Convert centimeters to inches with feet output — perfect for height, fabric and measurement conversions</p>
+            <p>Convert centimeters to inches and feet instantly</p>
         </header>
-        
-        <div class="breadcrumb">
-            <a href="index.html">← Home</a> / CM to Inches
-        </div>
-        
+
         <div class="content">
             <div class="calculator-section">
-                <h2>Enter Centimeters (cm)</h2>
-                <div class="form-group">
-                    <label for="cm">Centimeters</label>
-                    <input type="number" id="cm" placeholder="Enter cm" min="0" step="0.1" oninput="convertCmToInches()">
-                </div>
-                <button class="btn-calculate" onclick="convertCmToInches()">Convert to Inches ➜</button>
+                <label for="cm">Enter Centimeters (cm):</label>
+                <input type="number" id="cm" placeholder="e.g. 170" min="0" step="0.1" oninput="convertCmToInches()">
+                <button class="btn-calculate" onclick="convertCmToInches()">Convert Now</button>
             </div>
-            
+
             <div class="result-section" id="result">
-                <h2>Result</h2>
                 <div class="result-value" id="result-value">0 in</div>
-                <p id="feet-result" style="text-align: center; color: #666; margin-top: 10px;"></p>
+                <p id="feet-result" style="font-size: 1.2em; font-weight: bold;"></p>
             </div>
-            
-            <h2>How to Convert Centimeters to Inches</h2>
-            <div class="info-box">
-                <p>To convert centimeters to inches, divide the centimeter value by 2.54. One inch is defined as exactly 2.54 centimeters.</p>
-                
-                <p><strong style="color: #667eea;">Formula: Inches = Centimeters ÷ 2.54</strong></p>
-                
-                <p>This conversion is widely used for human height measurements. For example, a person who is 170 cm tall is 66.93 inches or 5 feet 7 inches tall. Centimeters are used in most countries while the United States still commonly uses inches and feet for height.</p>
-            </div>
-            <section style="text-align: left; max-width: 800px; margin: 40px auto; line-height: 1.6; color: #444; padding: 20px; background: #fff; border-radius: 10px;">
-    <h2>Centimeters to Inches Conversion Guide</h2>
-    <p>Centimeter (cm) ko Inch mein badalna bohot aasan hai. Duniya bhar mein measurement ke do bade systems hain: Metric (cm, m) aur Imperial (inches, feet). Hamara converter in dono ke beech sahi calculation karta hai.</p>
-    
-    <h3>Conversion Formula</h3>
-    <p>Inches nikalne ke liye aap niche diye gaye formula ka istemal kar sakte hain:</p>
-    <code style="background: #eee; padding: 5px 10px; display: block; border-left: 4px solid #667eea;">Inches = Centimeters ÷ 2.54</code>
-    
-    <h3>CM to Inches Table</h3>
-    <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
-        <tr style="background: #667eea; color: white;">
-            <th style="padding: 10px; border: 1px solid #ddd;">Centimeters</th>
-            <th style="padding: 10px; border: 1px solid #ddd;">Inches</th>
-        </tr>
-        <tr><td style="padding: 10px; border: 1px solid #ddd;">10 cm</td><td style="padding: 10px; border: 1px solid #ddd;">3.94 in</td></tr>
-        <tr><td style="padding: 10px; border: 1px solid #ddd;">50 cm</td><td style="padding: 10px; border: 1px solid #ddd;">19.68 in</td></tr>
-        <tr><td style="padding: 10px; border: 1px solid #ddd;">100 cm</td><td style="padding: 10px; border: 1px solid #ddd;">39.37 in</td></tr>
-    </table>
 
-    <h3>Common Conversions for Height</h3>
-    <ul>
-        <li>152 cm = 5 feet 0 inches</li>
-        <li>160 cm = 5 feet 3 inches</li>
-        <li>170 cm = 5 feet 7 inches</li>
-    </ul>
-</section>
-            <h2>📊 CM to Inches Reference Table</h2>
-            <table>
-                <tr>
-                    <th>Centimeters</th>
-                    <th>Inches</th>
-                    <th>Feet & Inches</th>
-                </tr>
-                <tr>
-                    <td>150 cm</td>
-                    <td>59.06 in</td>
-                    <td>4 ft 11 in</td>
-                </tr>
-                <tr>
-                    <td>155 cm</td>
-                    <td>61.02 in</td>
-                    <td>5 ft 1 in</td>
-                </tr>
-                <tr>
-                    <td>160 cm</td>
-                    <td>62.99 in</td>
-                    <td>5 ft 3 in</td>
-                </tr>
-                <tr>
-                    <td>165 cm</td>
-                    <td>64.96 in</td>
-                    <td>5 ft 5 in</td>
-                </tr>
-                <tr>
-                    <td>170 cm</td>
-                    <td>66.93 in</td>
-                    <td>5 ft 7 in</td>
-                </tr>
-                <tr>
-                    <td>175 cm</td>
-                    <td>68.90 in</td>
-                    <td>5 ft 9 in</td>
-                </tr>
-                <tr>
-                    <td>180 cm</td>
-                    <td>70.87 in</td>
-                    <td>5 ft 11 in</td>
-                </tr>
-            </table>
-            
-            <h2>🔗 Related Tools</h2>
+            <div class="seo-content">
+                <h2>How to Convert Centimeters to Inches?</h2>
+                <p>Centimeter ko inch mein badalne ke liye aapko value ko <b>2.54</b> se divide karna hota hai.</p>
+                <p style="background: #eee; padding: 10px; border-radius: 5px;"><b>Formula:</b> Inches = CM ÷ 2.54</p>
+
+                <h3>CM to Inches Conversion Table</h3>
+                <table>
+                    <tr><th>CM</th><th>Inches</th><th>Feet & Inches</th></tr>
+                    <tr><td>150 cm</td><td>59.06 in</td><td>4 ft 11 in</td></tr>
+                    <tr><td>160 cm</td><td>62.99 in</td><td>5 ft 3 in</td></tr>
+                    <tr><td>170 cm</td><td>66.93 in</td><td>5 ft 7 in</td></tr>
+                    <tr><td>180 cm</td><td>70.87 in</td><td>5 ft 11 in</td></tr>
+                </table>
+            </div>
+
+            <h3>🔗 Related Tools</h3>
             <div class="related-tools">
-                <a href="mm-to-inches.html" class="tool-card">📐<br>MM to Inches</a>
-                <a href="kg-to-lbs.html" class="tool-card">⚖️<br>KG to LBS</a>
-                <a href="bmi-calculator.html" class="tool-card">❤️<br>BMI Calculator</a>
+                <a href="mm-to-inches.html" class="tool-card">📐 MM to Inches</a>
+                <a href="kg-to-lbs.html" class="tool-card">⚖️ KG to LBS</a>
+                <a href="bmi-calculator.html" class="tool-card">❤️ BMI Calculator</a>
             </div>
-            <section class="seo-content" style="max-width: 800px; margin: 40px auto; text-align: left; background: #fff; padding: 30px; border-radius: 15px; color: #444; line-height: 1.8; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-    
-    <h2 style="color: #764ba2; border-bottom: 2px solid #eee; padding-bottom: 10px;">How to Convert Centimeters to Inches?</h2>
-    <p>Centimeters (cm) aur Inches ke beech conversion seekhna bohot zaroori hai, khaas tor par jab aap international units ke saath kaam kar rahe hon. Ek centimeter metric system ka hissa hai, jabke inch imperial system mein aata hai.</p>
-    
-    <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #667eea;">
-        <strong>The Formula:</strong><br>
-        To convert cm to inches, you divide the value by <strong>2.54</strong>.<br>
-        <code style="font-size: 1.2rem; color: #764ba2;">Inches = Centimeters / 2.54</code>
-    </div>
-
-    <h2 style="color: #764ba2; margin-top: 30px;">Centimeters to Inches Conversion Table</h2>
-    <p>Quick reference ke liye niche di gayi table ka istemal karein:</p>
-    
-    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
-        <thead>
-            <tr style="background: #667eea; color: white;">
-                <th style="padding: 12px; border: 1px solid #ddd;">Centimeters (cm)</th>
-                <th style="padding: 12px; border: 1px solid #ddd;">Inches (in)</th>
-                <th style="padding: 12px; border: 1px solid #ddd;">Feet & Inches (Approx)</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr><td style="padding: 10px; border: 1px solid #ddd;">10 cm</td><td style="padding: 10px; border: 1px solid #ddd;">3.937 in</td><td style="padding: 10px; border: 1px solid #ddd;">0' 4"</td></tr>
-            <tr><td style="padding: 10px; border: 1px solid #ddd;">30 cm</td><td style="padding: 10px; border: 1px solid #ddd;">11.811 in</td><td style="padding: 10px; border: 1px solid #ddd;">1' 0"</td></tr>
-            <tr><td style="padding: 10px; border: 1px solid #ddd;">100 cm</td><td style="padding: 10px; border: 1px solid #ddd;">39.370 in</td><td style="padding: 10px; border: 1px solid #ddd;">3' 3"</td></tr>
-            <tr><td style="padding: 10px; border: 1px solid #ddd;">152.4 cm</td><td style="padding: 10px; border: 1px solid #ddd;">60 in</td><td style="padding: 10px; border: 1px solid #ddd;">5' 0"</td></tr>
-            <tr><td style="padding: 10px; border: 1px solid #ddd;">182.88 cm</td><td style="padding: 10px; border: 1px solid #ddd;">72 in</td><td style="padding: 10px; border: 1px solid #ddd;">6' 0"</td></tr>
-        </tbody>
-    </table>
-
-    <h2 style="color: #764ba2; margin-top: 30px;">Why use our CM to Inches Tool?</h2>
-    <p>Hamara tool na sirf aapko inches nikal kar deta hai, balki aapki height ko <strong>Feet aur Inches</strong> mein bhi convert karta hai. Ye feature un logo ke liye bohot mufeed hai jo fitness tracking ya medical purposes ke liye apni height convert karna chahte hain.</p>
-
-    </div>
-</section>
-            <h2>❓ Frequently Asked Questions</h2>
-            
-            <div class="faq-item">
-                <strong>How many inches is 1 cm?</strong>
-                <p>1 centimeter equals 0.3937 inches. This is based on the exact definition that 1 inch = 2.54 cm.</p>
-            </div>
-            
-            <div class="faq-item">
-                <strong>How tall is 5 feet 7 inches in cm?</strong>
-                <p>5 feet 7 inches equals 170.18 centimeters. This is calculated as (5×30.48) + (7×2.54).</p>
-            </div>
-            
-            <div class="faq-item">
-                <strong>What is 170 cm in feet and inches?</strong>
-                <p>170 cm equals 5 feet 6.93 inches — commonly rounded to 5 feet 7 inches.</p>
-            </div>
-            
-            <div class="faq-item">
-                <strong>How accurate is this converter?</strong>
-                <p>This converter uses the exact conversion factor (1 inch = 2.54 cm) and provides accurate results to 2 decimal places.</p>
-            </div>
-            
-            <a href="index.html" class="home-link">← Back to Home / All Tools</a>
         </div>
-       
-        <footer>
-            © 2025 QuickConvert Tools · Free forever · No signup needed
+
+        <footer style="text-align: center; padding: 20px; background: #f5f5f5;">
+            © 2025 QuickConvert Tools
         </footer>
     </div>
-    
+
     <script>
         function convertCmToInches() {
             const cm = parseFloat(document.getElementById('cm').value);
+            const resultDiv = document.getElementById('result');
             
             if (!cm || cm < 0) {
-                document.getElementById('result').classList.remove('show');
+                resultDiv.classList.remove('show');
                 return;
             }
             
-            const inches = (cm / 2.54).toFixed(2);
-            const feet = Math.floor(inches / 12);
-            const remainingInches = (inches % 12).toFixed(2);
+            const totalInches = (cm / 2.54).toFixed(2);
+            const feet = Math.floor(totalInches / 12);
+            const remainingInches = (totalInches % 12).toFixed(1);
             
-            document.getElementById('result-value').textContent = inches + ' in';
+            document.getElementById('result-value').textContent = totalInches + ' in';
             document.getElementById('feet-result').textContent = feet + ' ft ' + remainingInches + ' in';
-            document.getElementById('result').classList.add('show');
+            resultDiv.classList.add('show');
         }
-        
-        document.getElementById('cm').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') convertCmToInches();
-        });
     </script>
 </body>
 </html>
