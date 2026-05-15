@@ -3,165 +3,208 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QuickConvert | Tool Discovery Platform</title>
+    <title>QuickConvert | 16+ Professional Calculation & Conversion Tools</title>
     <style>
         :root {
-            --bg-sidebar: #f9fafb;
-            --bg-main: #ffffff;
-            --border: #e5e7eb;
             --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --bg-main: #ffffff;
+            --bg-sidebar: #f9fafb;
+            --border: #e5e7eb;
             --text-main: #111827;
             --text-sub: #6b7280;
-            --hover: #f3f4f6;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', sans-serif; background: var(--bg-main); color: var(--text-main); overflow: hidden; }
+        body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg-main); color: var(--text-main); height: 100vh; overflow: hidden; }
 
-        /* Sidebar */
-        .wrapper { display: flex; height: 100vh; }
+        .app-wrapper { display: flex; height: 100vh; }
+
+        /* Sidebar Navigation */
         .sidebar { 
             width: 260px; 
             background: var(--bg-sidebar); 
-            border-right: 1px solid var(--border);
-            padding: 24px;
-            display: flex;
+            border-right: 1px solid var(--border); 
+            padding: 24px; 
+            display: flex; 
             flex-direction: column;
+            overflow-y: auto;
         }
-        .logo { font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 32px; display: flex; align-items: center; gap: 8px; }
-        .nav-group { margin-bottom: 24px; }
-        .nav-label { font-size: 12px; font-weight: 600; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
-        .nav-item { 
-            padding: 10px 12px; 
-            border-radius: 8px; 
-            font-size: 14px; 
-            color: var(--text-main); 
-            cursor: pointer; 
-            transition: 0.2s;
-            margin-bottom: 4px;
-        }
-        .nav-item:hover, .nav-item.active { background: #eff6ff; color: var(--primary); font-weight: 500; }
+        .logo { font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 30px; display: flex; align-items: center; gap: 10px; }
+        .nav-label { font-size: 11px; font-weight: 700; color: var(--text-sub); text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 10px; }
+        .nav-item { padding: 10px 12px; border-radius: 8px; font-size: 14px; color: var(--text-main); cursor: pointer; transition: 0.2s; margin-bottom: 4px; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .nav-item:hover { background: var(--primary-light); color: var(--primary); }
 
-        /* Main Content */
-        .main { flex: 1; overflow-y: auto; padding: 32px 48px; }
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
-        .search-container { position: relative; width: 400px; }
-        .search-input { 
-            width: 100%; 
-            padding: 12px 16px 12px 40px; 
-            border: 1px solid var(--border); 
-            border-radius: 10px; 
-            font-size: 14px; 
-            outline: none;
-        }
-        .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+        /* Main Dashboard */
+        .main-content { flex: 1; overflow-y: auto; padding: 40px; }
+        .search-header { margin-bottom: 40px; }
+        .search-bar { width: 100%; max-width: 500px; padding: 12px 20px; border-radius: 12px; border: 1px solid var(--border); font-size: 14px; outline: none; transition: 0.2s; }
+        .search-bar:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(37,99,235,0.1); }
 
-        /* Tool Grid - Compact Style */
+        /* Compact Tool Grid */
         .tool-grid { 
             display: grid; 
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); 
-            gap: 20px; 
-            margin-bottom: 48px;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+            gap: 16px; 
+            margin-bottom: 60px; 
         }
         .tool-card { 
             border: 1px solid var(--border); 
             padding: 20px; 
             border-radius: 12px; 
             text-decoration: none; 
-            color: inherit;
-            transition: 0.2s;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
+            color: inherit; 
+            transition: 0.2s; 
         }
-        .tool-card:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-        .tool-icon { 
-            width: 40px; height: 40px; background: #eff6ff; 
-            border-radius: 10px; display: flex; align-items: center; 
-            justify-content: center; color: var(--primary); font-weight: bold; font-size: 14px;
-        }
-        .tool-card h3 { font-size: 15px; font-weight: 600; margin-top: 4px; }
-        .tool-card p { font-size: 13px; color: var(--text-sub); line-height: 1.4; }
+        .tool-card:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .tool-icon { width: 36px; height: 36px; background: var(--primary-light); color: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 12px; }
+        .tool-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+        .tool-card p { font-size: 12px; color: var(--text-sub); line-height: 1.4; }
 
-        /* Rich Content Section for SEO */
-        .rich-content { 
-            border-top: 1px solid var(--border); 
-            padding-top: 48px; 
-            max-width: 800px;
+        /* SEO Section */
+        .seo-container { border-top: 1px solid var(--border); padding-top: 40px; max-width: 900px; }
+        .seo-container h2 { font-size: 22px; margin-bottom: 16px; }
+        .seo-container p { font-size: 15px; color: #4b5563; line-height: 1.7; margin-bottom: 20px; }
+
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main-content { padding: 20px; }
         }
-        .rich-content h2 { font-size: 24px; margin-bottom: 16px; color: var(--text-main); }
-        .rich-content p { font-size: 15px; color: #4b5563; line-height: 1.7; margin-bottom: 20px; }
-        
     </style>
 </head>
 <body>
 
-<div class="wrapper">
+<div class="app-wrapper">
     <aside class="sidebar">
         <div class="logo">⚡ QuickConvert</div>
         
-        <div class="nav-group">
-            <p class="nav-label">Categories</p>
-            <div class="nav-item active">All Tools</div>
-            <div class="nav-item">Measurement</div>
-            <div class="nav-item">Health</div>
-            <div class="nav-item">Finance</div>
-            <div class="nav-item">Development</div>
-        </div>
+        <p class="nav-label">Measurement</p>
+        <a href="cm-to-inches.html" class="nav-item">📏 CM to Inches</a>
+        <a href="inches-to-cm.html" class="nav-item">📐 Inches to CM</a>
+        <a href="#" class="nav-item">⚖️ KG to LBS</a>
+        <a href="#" class="nav-item">🌡️ Temp Converter</a>
 
-        <div class="nav-group">
-            <p class="nav-label">Favorites</p>
-            <div class="nav-item">CM to Inches</div>
-            <div class="nav-item">Percentage</div>
-        </div>
+        <p class="nav-label">Finance</p>
+        <a href="#" class="nav-item">💯 Percentage</a>
+        <a href="#" class="nav-item">🏷️ Discount</a>
+        <a href="#" class="nav-item">🧾 Tip Calculator</a>
+
+        <p class="nav-label">Health & Text</p>
+        <a href="#" class="nav-item">❤️ BMI Calculator</a>
+        <a href="#" class="nav-item">📅 Age Calculator</a>
+        <a href="#" class="nav-item">Aa Word Counter</a>
     </aside>
 
-    <main class="main">
-        <header class="header">
-            <div class="search-container">
-                <input type="text" class="search-input" placeholder="Search for tools (e.g. BMI, CM, Word Count)...">
-            </div>
-        </header>
+    <main class="main-content">
+        <div class="search-header">
+            <input type="text" class="search-bar" placeholder="Search 16+ tools...">
+        </div>
 
-        <h2 style="font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-sub); margin-bottom: 20px;">Popular Tools</h2>
-        
+        <h2 style="font-size: 13px; text-transform: uppercase; color: var(--text-sub); margin-bottom: 20px;">All Tools (16)</h2>
+
         <div class="tool-grid">
             <a href="cm-to-inches.html" class="tool-card">
                 <div class="tool-icon">CM</div>
                 <h3>CM to Inches</h3>
-                <p>Convert metric length to imperial inches with 1/16th accuracy.</p>
+                <p>Metric to imperial length with fractions.</p>
             </a>
 
             <a href="inches-to-cm.html" class="tool-card">
                 <div class="tool-icon">IN</div>
                 <h3>Inches to CM</h3>
-                <p>Calculate precise metric centimeters from imperial inches.</p>
+                <p>Imperial to metric conversion.</p>
             </a>
 
             <a href="#" class="tool-card">
                 <div class="tool-icon">%</div>
-                <h3>Percentage Calc</h3>
-                <p>Quickly find percentage increase, decrease, or values.</p>
+                <h3>Percentage</h3>
+                <p>Calculate increases and decreases.</p>
             </a>
 
             <a href="#" class="tool-card">
-                <div class="tool-icon">BMI</div>
-                <h3>BMI Calculator</h3>
-                <p>Track your Body Mass Index for health and fitness goals.</p>
+                <div class="tool-icon">❤️</div>
+                <h3>BMI Calc</h3>
+                <p>Health and fitness measurement.</p>
             </a>
 
             <a href="#" class="tool-card">
                 <div class="tool-icon">Aa</div>
                 <h3>Word Counter</h3>
-                <p>Check character counts, words, and reading time.</p>
+                <p>Analyze text and character counts.</p>
+            </a>
+
+            <a href="#" class="tool-card">
+                <div class="tool-icon">🏷️</div>
+                <h3>Discount Calc</h3>
+                <p>Find the final price after sales.</p>
+            </a>
+
+            <a href="#" class="tool-card">
+                <div class="tool-icon">📅</div>
+                <h3>Age Calc</h3>
+                <p>Calculate exact age in days/months.</p>
+            </a>
+
+            <a href="#" class="tool-card">
+                <div class="tool-icon">🧾</div>
+                <h3>Tip Calc</h3>
+                <p>Split bills and calculate gratuity.</p>
+            </a>
+
+            <a href="#" class="tool-card">
+                <div class="tool-icon">KG</div>
+                <h3>KG to LBS</h3>
+                <p>Weight conversion for travel/fitness.</p>
+            </a>
+
+            <a href="#" class="tool-card">
+                <div class="tool-icon">LB</div>
+                <h3>LBS to KG</h3>
+                <p>Imperial to metric weight.</p>
+            </a>
+
+            <a href="#" class="tool-card">
+                <div class="tool-icon">°C</div>
+                <h3>C to F</h3>
+                <p>Temperature scale conversion.</p>
+            </a>
+
+            <a href="#" class="tool-card">
+                <div class="tool-icon">🚗</div>
+                <h3>MPH to KMH</h3>
+                <p>Speed conversion for vehicles.</p>
+            </a>
+
+            <a href="#" class="tool-card">
+                <div class="tool-icon">☕</div>
+                <h3>Cups to ML</h3>
+                <p>Cooking and volume converter.</p>
+            </a>
+
+            <a href="#" class="tool-card">
+                <div class="tool-icon">💧</div>
+                <h3>ML to Cups</h3>
+                <p>Liquid volume measurements.</p>
+            </a>
+
+            <a href="#" class="tool-card">
+                <div class="tool-icon">💰</div>
+                <h3>Loan EMI</h3>
+                <p>Calculate monthly installments.</p>
+            </a>
+
+            <a href="#" class="tool-card">
+                <div class="tool-icon">🏛️</div>
+                <h3>Tax Calc</h3>
+                <p>Add or remove tax from values.</p>
             </a>
         </div>
 
-        <section class="rich-content">
-            <h2>The All-in-One Hub for Precision Calculation</h2>
-            <p>Welcome to <strong>QuickConvert</strong>, your professional destination for high-speed, high-accuracy unit conversion and calculation. In an era of global data, having the ability to switch between <strong>Metric and Imperial</strong> systems seamlessly is crucial for engineers, designers, and students alike.</p>
+        <section class="seo-container">
+            <h2>The Ultimate Hub for Digital Conversions</h2>
+            <p>Welcome to <strong>QuickConvert</strong>, your professional resource for <strong>precise measurement tools</strong> and <strong>accurate calculations</strong>. We understand that in fields like engineering, web development, and international commerce, a minor rounding error can be significant. That's why our tools use the highest mathematical standards to deliver 100% accurate results.</p>
             
-            <p>Our tools are built with a "Performance First" philosophy. Each calculator is optimized for <strong>Answer Engine Optimization (AEO)</strong>, ensuring that whether you are searching on Google or using an AI assistant, our precision constants provide the most reliable answers available online today.</p>
+            <p>Our platform is built for speed and discovery. By using a <strong>dashboard-style UI</strong>, we allow you to find the tool you need in seconds. From converting <strong>centimeters to inches</strong> to tracking your <strong>BMI</strong> or calculating complex <strong>financial percentages</strong>, our utilities are designed to be lightweight, mobile-responsive, and completely free to use.</p>
         </section>
     </main>
 </div>
