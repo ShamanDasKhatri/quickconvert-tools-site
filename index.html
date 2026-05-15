@@ -6,26 +6,24 @@
     <title>QuickConvert | 35+ Professional Online Tools</title>
     <style>
         :root {
-            /* Green Color Palette */
-            --primary: #10b981; /* Emerald Green */
+            --primary-green: #10b981;
             --primary-dark: #059669;
             --primary-light: #ecfdf5;
-            --bg-sidebar: #f0fdf4;
-            --bg-main: #ffffff;
-            --border: #d1fae5;
-            --text-main: #064e3b;
-            --text-sub: #374151;
-            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --bg-white: #ffffff;
+            --bg-sidebar: #fcfdfc;
+            --border: #eef2f0;
+            --text-heading: #111827;
+            --text-body: #4b5563;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: var(--bg-main); color: var(--text-main); height: 100vh; overflow: hidden; }
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: var(--bg-white); color: var(--text-body); height: 100vh; overflow: hidden; }
 
-        .app-wrapper { display: flex; height: 100vh; }
+        .app-container { display: flex; height: 100vh; }
 
-        /* Sidebar Navigation */
+        /* Sidebar - Light & Clean */
         .sidebar { 
-            width: 280px; 
+            width: 260px; 
             background: var(--bg-sidebar); 
             border-right: 1px solid var(--border); 
             padding: 24px; 
@@ -33,55 +31,63 @@
             flex-direction: column;
             overflow-y: auto;
         }
-        .logo { font-size: 20px; font-weight: 800; color: var(--primary-dark); margin-bottom: 30px; display: flex; align-items: center; gap: 10px; }
-        .nav-label { font-size: 11px; font-weight: 700; color: var(--primary-dark); text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 10px; opacity: 0.7; }
-        .nav-item { padding: 10px 12px; border-radius: 8px; font-size: 14px; color: var(--text-main); cursor: pointer; transition: 0.2s; margin-bottom: 4px; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo { font-size: 20px; font-weight: 800; color: var(--primary-dark); margin-bottom: 30px; letter-spacing: -0.5px; }
+        
+        .nav-section-label { font-size: 11px; font-weight: 700; color: #9ca3af; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 10px; }
+        .nav-item { 
+            padding: 10px 12px; border-radius: 8px; font-size: 14px; color: var(--text-body); 
+            text-decoration: none; display: flex; align-items: center; gap: 10px; transition: 0.2s;
+        }
         .nav-item:hover { background: var(--primary-light); color: var(--primary-dark); }
+        .nav-item.active { background: var(--primary-light); color: var(--primary-dark); font-weight: 600; }
 
-        /* Main Dashboard */
-        .main-content { flex: 1; overflow-y: auto; padding: 40px; scroll-behavior: smooth; }
-        .search-header { margin-bottom: 40px; display: flex; align-items: center; justify-content: space-between; }
-        .search-bar { width: 100%; max-width: 450px; padding: 14px 20px; border-radius: 12px; border: 1px solid var(--border); font-size: 14px; outline: none; background: #f9fafb; transition: 0.2s; }
-        .search-bar:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1); }
+        /* Main Workspace */
+        .main-content { flex: 1; overflow-y: auto; padding: 40px; }
+        
+        .top-bar { margin-bottom: 40px; max-width: 500px; }
+        .search-input { 
+            width: 100%; padding: 12px 18px; border-radius: 10px; 
+            border: 1px solid var(--border); background: #f9fafb; font-size: 14px; outline: none;
+        }
+        .search-input:focus { border-color: var(--primary-green); background: #fff; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1); }
 
-        /* Modern Green Tool Grid */
+        /* Compact Green Tool Cards */
         .tool-grid { 
             display: grid; 
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); 
             gap: 16px; 
             margin-bottom: 60px; 
         }
         .tool-card { 
-            background: #fff;
+            background: #fff; 
             border: 1px solid var(--border); 
             padding: 20px; 
-            border-radius: 14px; 
+            border-radius: 12px; 
             text-decoration: none; 
-            color: inherit; 
-            transition: all 0.3s ease; 
+            transition: all 0.2s ease;
             display: flex;
             flex-direction: column;
+            position: relative;
         }
         .tool-card:hover { 
-            border-color: var(--primary); 
-            transform: translateY(-4px); 
-            box-shadow: 0 12px 20px -5px rgba(16, 185, 129, 0.1); 
-            background: var(--primary-light);
+            border-color: var(--primary-green); 
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.04);
         }
-        .tool-icon { 
-            width: 40px; height: 40px; background: var(--primary-light); color: var(--primary-dark); 
-            border-radius: 10px; display: flex; align-items: center; justify-content: center; 
-            font-size: 18px; margin-bottom: 12px; 
+        .tool-card .icon-box { 
+            width: 38px; height: 38px; background: var(--primary-light); 
+            color: var(--primary-dark); border-radius: 8px; display: flex; 
+            align-items: center; justify-content: center; font-size: 18px; margin-bottom: 12px; 
         }
-        .tool-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; color: #064e3b; }
-        .tool-card p { font-size: 12px; color: var(--text-sub); line-height: 1.4; }
+        .tool-card h3 { font-size: 15px; font-weight: 600; color: var(--text-heading); margin-bottom: 6px; }
+        .tool-card p { font-size: 12px; color: #6b7280; line-height: 1.4; }
 
-        /* SEO Section */
-        .seo-container { border-top: 2px solid var(--primary-light); padding-top: 40px; max-width: 850px; }
-        .seo-container h2 { font-size: 24px; color: var(--primary-dark); margin-bottom: 16px; }
-        .seo-container p { font-size: 15px; color: #374151; line-height: 1.8; margin-bottom: 20px; }
+        /* SEO Area (Rich Content) */
+        .seo-content-section { border-top: 1px solid var(--border); padding-top: 50px; max-width: 850px; }
+        .seo-content-section h2 { font-size: 24px; color: var(--text-heading); margin-bottom: 20px; }
+        .seo-content-section p { font-size: 15px; line-height: 1.8; color: #4b5563; margin-bottom: 24px; }
 
-        @media (max-width: 850px) {
+        @media (max-width: 900px) {
             .sidebar { display: none; }
             .main-content { padding: 20px; }
         }
@@ -89,166 +95,160 @@
 </head>
 <body>
 
-<div class="app-wrapper">
+<div class="app-container">
     <aside class="sidebar">
         <div class="logo">🌿 QuickConvert</div>
         
-        <p class="nav-label">Trending Tools</p>
-        <a href="#" class="nav-item">📈 AI Prompt Helper</a>
-        <a href="#" class="nav-item">₿ Crypto Converter</a>
-        <a href="#" class="nav-item">🔒 Password Gen</a>
-
-        <p class="nav-label">Financial</p>
-        <a href="#" class="nav-item">💸 Compound Interest</a>
-        <a href="#" class="nav-item">🏦 Mortgage Calc</a>
-        <a href="#" class="nav-item">📉 Inflation Calc</a>
-
-        <p class="nav-label">Measurement</p>
-        <a href="cm-to-inches.html" class="nav-item">📏 Length Tools</a>
-        <a href="#" class="nav-item">📦 Volume Converter</a>
+        <p class="nav-section-label">General</p>
+        <a href="#" class="nav-item active">🏠 All Tools</a>
+        <a href="#" class="nav-item">🔥 Trending</a>
+        
+        <p class="nav-section-label">Categories</p>
+        <a href="#" class="nav-item">📏 Measurement</a>
+        <a href="#" class="nav-item">💰 Finance</a>
+        <a href="#" class="nav-item">🏥 Health</a>
+        <a href="#" class="nav-item">💻 Development</a>
+        <a href="#" class="nav-item">✍️ Content/Text</a>
     </aside>
 
     <main class="main-content">
-        <div class="search-header">
-            <input type="text" class="search-bar" placeholder="Search 35+ trending tools...">
+        <div class="top-bar">
+            <input type="text" class="search-input" placeholder="Search 35+ professional tools...">
         </div>
 
-        <h2 style="font-size: 13px; text-transform: uppercase; color: var(--primary-dark); margin-bottom: 25px; letter-spacing: 1px;">Top Discoveries</h2>
+        <h2 style="font-size: 14px; font-weight: 700; color: #9ca3af; text-transform: uppercase; margin-bottom: 25px; letter-spacing: 0.5px;">Productivity Dashboard</h2>
 
         <div class="tool-grid">
             <a href="cm-to-inches.html" class="tool-card">
-                <div class="tool-icon">📏</div>
+                <div class="icon-box">📏</div>
                 <h3>CM to Inches</h3>
-                <p>Metric to imperial with fraction support.</p>
+                <p>Precise length conversion with fractions.</p>
             </a>
             <a href="inches-to-cm.html" class="tool-card">
-                <div class="tool-icon">📐</div>
+                <div class="icon-box">📐</div>
                 <h3>Inches to CM</h3>
-                <p>High precision length conversion.</p>
+                <p>Standard imperial to metric converter.</p>
             </a>
             <a href="#" class="tool-card">
-                <div class="tool-icon">💯</div>
-                <h3>Percentage</h3>
-                <p>Fast calculations for growth & loss.</p>
+                <div class="icon-box">⚖️</div>
+                <h3>KG to LBS</h3>
+                <p>Weight conversion for logistics & gym.</p>
             </a>
             <a href="#" class="tool-card">
-                <div class="tool-icon">❤️</div>
-                <h3>BMI Calculator</h3>
-                <p>Essential health tracking utility.</p>
-            </a>
-            <a href="#" class="tool-card">
-                <div class="tool-icon">Aa</div>
-                <h3>Word Counter</h3>
-                <p>Real-time text analysis for SEO.</p>
+                <div class="icon-box">🌡️</div>
+                <h3>Celsius to Fahr</h3>
+                <p>Quick temperature scale switcher.</p>
             </a>
 
             <a href="#" class="tool-card">
-                <div class="tool-icon">₿</div>
-                <h3>Crypto Price</h3>
-                <p>Live BTC, ETH to USD conversions.</p>
+                <div class="icon-box">💯</div>
+                <h3>Percentage</h3>
+                <p>Calculate growth, loss, and marks.</p>
             </a>
             <a href="#" class="tool-card">
-                <div class="tool-icon">✨</div>
-                <h3>AI Text Humanizer</h3>
-                <p>Adjust AI content for better flow.</p>
+                <div class="icon-box">🏷️</div>
+                <h3>Discount Calc</h3>
+                <p>Final price after sales and coupons.</p>
             </a>
             <a href="#" class="tool-card">
-                <div class="tool-icon">🔒</div>
-                <h3>Secure Gen</h3>
-                <p>Create unhackable passwords instantly.</p>
-            </a>
-            <a href="#" class="tool-card">
-                <div class="tool-icon">💰</div>
+                <div class="icon-box">💰</div>
                 <h3>Compound Int.</h3>
-                <p>Visualize long-term wealth growth.</p>
+                <p>Investment and savings growth tracker.</p>
             </a>
             <a href="#" class="tool-card">
-                <div class="tool-icon">🏠</div>
-                <h3>Mortgage Calc</h3>
-                <p>Plan your home buying budget.</p>
-            </a>
-            <a href="#" class="tool-card">
-                <div class="tool-icon">📉</div>
+                <div class="icon-box">📉</div>
                 <h3>Inflation Calc</h3>
-                <p>See the buying power of money over time.</p>
+                <p>Purchasing power across years.</p>
+            </a>
+
+            <a href="#" class="tool-card">
+                <div class="icon-box">Aa</div>
+                <h3>Word Counter</h3>
+                <p>Real-time text & character analysis.</p>
+            </a>
+            <a href="#" class="icon-box tool-card" style="display:flex;">
+                <div class="icon-box">✨</div>
+                <h3>AI Text Fixer</h3>
+                <p>Improve flow and readability of text.</p>
             </a>
             <a href="#" class="tool-card">
-                <div class="tool-icon">📹</div>
-                <h3>YT Timestamp</h3>
-                <p>Generate clean links for video notes.</p>
-            </a>
-            <a href="#" class="tool-card">
-                <div class="tool-icon">🎨</div>
-                <h3>HEX to RGB</h3>
-                <p>Essential tool for UI/UX designers.</p>
-            </a>
-            <a href="#" class="tool-card">
-                <div class="tool-icon">🖼️</div>
-                <h3>Image Resizer</h3>
-                <p>Quick crop & resize for social media.</p>
-            </a>
-            <a href="#" class="tool-card">
-                <div class="tool-icon">🔗</div>
-                <h3>UTM Generator</h3>
-                <p>Track your marketing campaign links.</p>
-            </a>
-            <a href="#" class="tool-card">
-                <div class="tool-icon">⚡</div>
-                <h3>JSON Formatter</h3>
-                <p>Clean up messy code for developers.</p>
-            </a>
-            <a href="#" class="tool-card">
-                <div class="tool-icon">📅</div>
-                <h3>Day Counter</h3>
-                <p>Count days between two specific dates.</p>
-            </a>
-            <a href="#" class="tool-card">
-                <div class="tool-icon">🍼</div>
-                <h3>Baby Due Date</h3>
-                <p>Calculate pregnancy milestones.</p>
-            </a>
-            <a href="#" class="tool-card">
-                <div class="tool-icon">⛽</div>
-                <h3>Fuel Cost</h3>
-                <p>Estimate trip expenses by distance.</p>
-            </a>
-            <a href="#" class="tool-card">
-                <div class="tool-icon">🛑</div>
-                <h3>Ad Spend ROI</h3>
-                <p>Calculate profit from marketing ads.</p>
-            </a>
-            <a href="#" class="tool-card">
-                <div class="tool-icon">🌓</div>
-                <h3>Sleep Cycle</h3>
-                <p>Find the best time to wake up rested.</p>
-            </a>
-            <a href="#" class="tool-card">
-                <div class="tool-icon">🍎</div>
-                <h3>Macro Calc</h3>
-                <p>Protein, Carb, & Fat breakdown.</p>
-            </a>
-            <a href="#" class="tool-card">
-                <div class="tool-icon">QR</div>
-                <h3>QR Generator</h3>
-                <p>Create scan codes for WiFi or Links.</p>
-            </a>
-            <a href="#" class="tool-card">
-                <div class="tool-icon">📝</div>
+                <div class="icon-box">📝</div>
                 <h3>Case Converter</h3>
                 <p>UPPERCASE to lowercase instantly.</p>
             </a>
             <a href="#" class="tool-card">
-                <div class="tool-icon">⏳</div>
-                <h3>Timezone Buddy</h3>
-                <p>Compare times across global cities.</p>
+                <div class="icon-box">🔗</div>
+                <h3>UTM Generator</h3>
+                <p>Track marketing campaign performance.</p>
             </a>
+
+            <a href="#" class="tool-card">
+                <div class="icon-box">🔒</div>
+                <h3>Password Gen</h3>
+                <p>Generate high-security passwords.</p>
+            </a>
+            <a href="#" class="tool-card">
+                <div class="icon-box">⚡</div>
+                <h3>JSON Formatter</h3>
+                <p>Pretty-print messy JSON code strings.</p>
+            </a>
+            <a href="#" class="tool-card">
+                <div class="icon-box">🎨</div>
+                <h3>HEX to RGB</h3>
+                <p>Essential tool for UI/UX designers.</p>
+            </a>
+            <a href="#" class="tool-card">
+                <div class="icon-box">QR</div>
+                <h3>QR Generator</h3>
+                <p>Create scan codes for any URL.</p>
+            </a>
+
+            <a href="#" class="tool-card">
+                <div class="icon-box">❤️</div>
+                <h3>BMI Calculator</h3>
+                <p>Calculate Body Mass Index instantly.</p>
+            </a>
+            <a href="#" class="tool-card">
+                <div class="icon-box">📅</div>
+                <h3>Age Calculator</h3>
+                <p>Find exact age in days and months.</p>
+            </a>
+            <a href="#" class="tool-card">
+                <div class="icon-box">🌓</div>
+                <h3>Sleep Cycle</h3>
+                <p>Optimize your wake-up time for energy.</p>
+            </a>
+            <a href="#" class="tool-card">
+                <div class="icon-box">🍼</div>
+                <h3>Due Date Calc</h3>
+                <p>Track pregnancy milestones easily.</p>
+            </a>
+
+            <a href="#" class="tool-card"><h3>Fuel Cost</h3><p>Estimate trip gas expenses.</p></a>
+            <a href="#" class="tool-card"><h3>Tip Splitter</h3><p>Bill sharing made simple.</p></a>
+            <a href="#" class="tool-card"><h3>Day Counter</h3><p>Duration between two dates.</p></a>
+            <a href="#" class="tool-card"><h3>VAT / GST</h3><p>Add or remove taxes.</p></a>
+            <a href="#" class="tool-card"><h3>Loan EMI</h3><p>Monthly payment breakdown.</p></a>
+            <a href="#" class="tool-card"><h3>BMR Calc</h3><p>Calorie burn at rest.</p></a>
+            <a href="#" class="tool-card"><h3>Speed (MPH/KMH)</h3><p>Vehicle velocity converter.</p></a>
+            <a href="#" class="tool-card"><h3>Volume (Cup/ML)</h3><p>Liquid cooking measures.</p></a>
+            <a href="#" class="tool-card"><h3>Timezone</h3><p>Compare world clock offsets.</p></a>
+            <a href="#" class="tool-card"><h3>Binary Conv.</h3><p>Text to Binary for devs.</p></a>
+            <a href="#" class="tool-card"><h3>Lorum Ipsum</h3><p>Dummy text for designers.</p></a>
+            <a href="#" class="tool-card"><h3>Margin Calc</h3><p>Business profit calculations.</p></a>
+            <a href="#" class="tool-card"><h3>Roman Numerals</h3><p>Modern to ancient numbers.</p></a>
+            <a href="#" class="tool-card"><h3>Force (N/lbf)</h3><p>Physics unit conversion.</p></a>
+            <a href="#" class="tool-card"><h3>Area (Sq Ft)</h3><p>Land & Room measurement.</p></a>
+            <a href="#" class="tool-card"><h3>Probability</h3><p>Odds and chance calculator.</p></a>
         </div>
 
-        <section class="seo-container">
-            <h2>Modern Utilities for the Digital Era</h2>
-            <p>At <strong>QuickConvert</strong>, we have curated over 35+ tools that are trending in 2026. From **AI-driven text adjustment** to **advanced financial forecasting**, our goal is to provide a single, unified dashboard where you can get answers in seconds without ever leaving the page.</p>
+        <section class="seo-content-section">
+            <h2>Why QuickConvert is the Best Choice for Professional Tools</h2>
+            <p>At <strong>QuickConvert</strong>, we focus on providing a <strong>zero-distraction environment</strong> for your daily calculations. Whether you are an SEO specialist analyzing text with our <strong>Word Counter</strong> or a developer using the <strong>JSON Formatter</strong>, our mission is accuracy and speed.</p>
             
-            <p>Our green-themed dashboard is optimized for **Answer Engine Optimization (GEO/GEO)**, meaning the information provided here is structured for maximum clarity. Whether you are calculating the **ROI of your latest ad campaign** or checking the **compound interest** on your savings, our high-precision algorithms ensure you have the data you need to make informed decisions.</p>
+            <p>Our platform is built to support <strong>Answer Engine Optimization (AEO)</strong>, which means our data structures are optimized to provide the most precise answers for generative search engines. By utilizing high-precision constants for <strong>CM to Inches</strong> and <strong>BMI calculations</strong>, we ensure that you are getting professional-grade data every time.</p>
+
+            <p><strong>Trending in 2026:</strong> We have recently integrated <strong>AI-based content utilities</strong> and <strong>Crypto converters</strong> to ensure our dashboard remains the most relevant discovery platform on the web.</p>
         </section>
     </main>
 </div>
