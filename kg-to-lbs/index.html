@@ -3,105 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KG to LBS Converter | Professional Weight Conversion Tool</title>
+    <title>KG to LBS Converter | QuickConvert Professional</title>
     <style>
         :root { --p-green: #10b981; --p-dark: #059669; --p-light: #ecfdf5; --border: #eef2f0; --text: #4b5563; --heading: #111827; }
-        body { font-family: 'Inter', sans-serif; color: var(--text); line-height: 1.6; margin: 0; }
-        .app-container { display: flex; min-height: 100vh; }
+        body { font-family: 'Inter', sans-serif; color: var(--text); background: #fff; margin: 0; }
         
-        /* Shared Sidebar Styles from Index */
-        .sidebar { width: 260px; background: #fcfdfc; border-right: 1px solid var(--border); padding: 24px; position: sticky; top: 0; height: 100vh; }
-        .nav-item { padding: 10px; display: block; text-decoration: none; color: var(--text); border-radius: 8px; margin-bottom: 4px; font-size: 14px; }
-        .nav-item:hover, .nav-item.active { background: var(--p-light); color: var(--p-dark); }
+        /* SaaS Layout: Flexible Grid */
+        .page-wrapper { display: flex; max-width: 1400px; margin: 0 auto; min-height: 100vh; }
+        
+        .main-tool-area { flex: 1; padding: 60px 40px; border-right: 1px solid var(--border); }
+        .discovery-sidebar { width: 320px; padding: 60px 30px; background: #fafafa; }
 
-        /* Tool Page Layout */
-        .main-content { flex: 1; padding: 60px; max-width: 1000px; }
-        .tool-hero { background: var(--p-light); border-radius: 20px; padding: 40px; margin-bottom: 50px; border: 1px solid rgba(16,185,129,0.1); }
-        .tool-ui { display: flex; gap: 20px; align-items: center; margin-top: 20px; }
-        input { padding: 15px; border: 2px solid #fff; border-radius: 12px; width: 150px; font-size: 18px; outline: none; }
-        input:focus { border-color: var(--p-green); }
-        
-        /* SEO Content Styling */
-        .rich-section { margin-top: 60px; }
-        .data-table { width: 100%; border-collapse: collapse; margin: 30px 0; }
-        .data-table th, .data-table td { padding: 12px; border: 1px solid var(--border); text-align: left; }
-        .data-table th { background: #f9fafb; }
-        
-        /* Internal Linking Grid */
-        .related-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
-        .related-card { padding: 15px; border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: var(--heading); font-weight: 500; font-size: 14px; }
-        .related-card:hover { border-color: var(--p-green); background: var(--p-light); }
+        /* Modern Tool UI */
+        .tool-container { background: var(--p-light); padding: 40px; border-radius: 24px; border: 1px solid rgba(16,185,129,0.1); margin: 30px 0; }
+        .converter-flex { display: flex; align-items: center; gap: 20px; }
+        input { width: 100%; padding: 16px; border: 2px solid #fff; border-radius: 12px; font-size: 20px; outline: none; transition: 0.2s; }
+        input:focus { border-color: var(--p-green); box-shadow: 0 0 0 4px rgba(16,185,129,0.1); }
+
+        /* Rich Content Styling */
+        .content-block { margin-top: 50px; line-height: 1.8; }
+        .data-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .data-table td, .data-table th { padding: 12px; border-bottom: 1px solid var(--border); text-align: left; }
+
+        /* Interlinking Cards */
+        .tool-link-card { 
+            display: block; padding: 15px; background: #fff; border: 1px solid var(--border); 
+            border-radius: 12px; text-decoration: none; color: var(--heading); 
+            margin-bottom: 12px; font-size: 14px; font-weight: 500; transition: 0.2s;
+        }
+        .tool-link-card:hover { border-color: var(--p-green); transform: translateX(5px); }
     </style>
 </head>
 <body>
 
-<div class="app-container">
-    <aside class="sidebar">
-        <div style="font-weight: 800; color: var(--p-dark); margin-bottom: 30px;">🌿 QuickConvert</div>
-        <a href="index.html" class="nav-item">🏠 All Tools</a>
-        <p style="font-size: 11px; font-weight: 700; color: #9ca3af; margin: 20px 0 10px;">RELATED TOOLS</p>
-        <a href="bmi-calculator.html" class="nav-item">❤️ BMI Calculator</a>
-        <a href="bmr-calc.html" class="nav-item">🔥 BMR Calculator</a>
-        <a href="cm-to-inches.html" class="nav-item">📏 CM to Inches</a>
-    </aside>
+<div class="page-wrapper">
+    <main class="main-tool-area">
+        <a href="index.html" style="text-decoration: none; color: var(--p-dark); font-weight: 600;">← Back to Dashboard</a>
+        
+        <h1 style="font-size: 36px; color: var(--heading); margin-top: 20px;">Kilograms to Pounds Converter</h1>
+        <p>Professional weight conversion tool optimized for accuracy and speed.</p>
 
-    <main class="main-content">
-        <header>
-            <h1 style="color: var(--heading); font-size: 32px; margin-bottom: 10px;">KG to LBS Converter</h1>
-            <p>Accurate Kilograms to Pounds conversion for fitness, logistics, and science.</p>
-        </header>
-
-        <section class="tool-hero">
-            <div class="tool-ui">
-                <div>
-                    <label style="display:block; font-size: 12px; font-weight: 600;">KILOGRAMS (KG)</label>
-                    <input type="number" id="kgInput" placeholder="0">
+        <section class="tool-container">
+            <div class="converter-flex">
+                <div style="flex: 1;">
+                    <label style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--p-dark);">Kilograms (KG)</label>
+                    <input type="number" id="kgInput" placeholder="Enter kg...">
                 </div>
-                <div style="font-size: 24px; margin-top: 15px;">=</div>
-                <div>
-                    <label style="display:block; font-size: 12px; font-weight: 600;">POUNDS (LBS)</label>
-                    <input type="number" id="lbsOutput" readonly style="background: #f0fdf4;">
+                <div style="font-size: 30px; margin-top: 20px;">⇌</div>
+                <div style="flex: 1;">
+                    <label style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--p-dark);">Pounds (LBS)</label>
+                    <input type="number" id="lbsOutput" readonly style="background: rgba(255,255,255,0.5);">
                 </div>
             </div>
         </section>
 
-        <article class="rich-section">
-            <h2>How to Convert KG to LBS</h2>
-            <p>To convert kilograms to pounds, you multiply the mass by the conversion factor of <strong>2.20462</strong>. For most gym and luggage purposes, multiplying by 2.2 is a sufficient approximation.</p>
-            
+        <div class="content-block">
+            <h2>Quick Conversion Reference</h2>
             <table class="data-table">
-                <thead>
-                    <tr><th>Kilograms (kg)</th><th>Pounds (lbs) - Rounded</th></tr>
-                </thead>
+                <thead><tr><th>KG</th><th>LBS (approx)</th></tr></thead>
                 <tbody>
                     <tr><td>1 kg</td><td>2.20 lbs</td></tr>
                     <tr><td>5 kg</td><td>11.02 lbs</td></tr>
                     <tr><td>10 kg</td><td>22.04 lbs</td></tr>
-                    <tr><td>25 kg</td><td>55.11 lbs</td></tr>
+                    <tr><td>50 kg</td><td>110.23 lbs</td></tr>
                 </tbody>
             </table>
-
-            <h3>Why Accuracy Matters in Weight Conversion</h3>
-            <p>In industries like <strong>international logistics</strong> or <strong>clinical health</strong>, even a small decimal error can lead to significant issues. QuickConvert uses high-precision constants to ensure your data is professional-grade.</p>
-        </article>
-
-        <section class="rich-section" style="border-top: 1px solid var(--border); padding-top: 40px;">
-            <h3>Try Other Health & Unit Tools</h3>
-            <div class="related-grid">
-                <a href="bmi-calculator.html" class="related-card">Calculate your BMI (Body Mass Index) →</a>
-                <a href="cm-to-inches.html" class="related-card">Convert Height (CM to Inches) →</a>
-                <a href="grams-to-ounces.html" class="related-card">Grams to Ounces Converter →</a>
-                <a href="bmr-calc.html" class="related-card">Check Daily Calorie Burn (BMR) →</a>
-            </div>
-        </section>
+            <h3>How to manually calculate KG to LBS</h3>
+            <p>To convert Kilograms to Pounds, multiply the weight by <strong>2.20462</strong>. This is the international standard used in logistics and medicine.</p>
+        </div>
     </main>
+
+    <aside class="discovery-sidebar">
+        <h3 style="font-size: 14px; color: #9ca3af; text-transform: uppercase; margin-bottom: 20px;">Related Weight Tools</h3>
+        <a href="bmi-calculator.html" class="tool-link-card">BMI Calculator (Health)</a>
+        <a href="grams-to-ounces.html" class="tool-link-card">Grams to Ounces</a>
+        <a href="bmr-calc.html" class="tool-link-card">BMR Calculator (Fitness)</a>
+        
+        <h3 style="font-size: 14px; color: #9ca3af; text-transform: uppercase; margin: 40px 0 20px;">Most Popular This Week</h3>
+        <a href="cm-to-inches.html" class="tool-link-card">CM to Inches</a>
+        <a href="inches-to-cm.html" class="tool-link-card">Inches to CM</a>
+    </aside>
 </div>
 
 <script>
     const kg = document.getElementById('kgInput');
     const lbs = document.getElementById('lbsOutput');
     kg.addEventListener('input', () => {
-        lbs.value = (kg.value * 2.20462).toFixed(2);
+        if(kg.value) {
+            lbs.value = (parseFloat(kg.value) * 2.20462262).toFixed(2);
+        } else {
+            lbs.value = '';
+        }
     });
 </script>
 
